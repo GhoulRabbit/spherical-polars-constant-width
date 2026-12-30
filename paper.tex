@@ -1,0 +1,2453 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={Spherical polars and the volume of bodies of constant width},pdfauthor={Zirun Nie},pdflang={en}}
+\newcommand{\CDF}{\mathcal N}
+\newcommand{\cB}{\mathcal B}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\U}{\mathcal U}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\dist}{dist}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+Spherical polars and the volume of\\
+bodies of constant width\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 31 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We raise the lower bound for the limiting minimum volume radius in Schramm's Problem~2 from $0.85607$ to $0.86328840$ for bodies of width two. We also lower the upper bound for the exponential base of constant-width illumination from $1.18468$ to $1.17741089$.
+We show that the minimum solid angles of spherical polars and the minimum volumes of intersections of equal Euclidean balls with centers of bounded diameter determine each other on the exponential scale.
+Both are governed by the conic intrinsic volumes of self-dual cones.
+We construct a self-dual cone from a product of convex potentials by adding one coordinate. The converse construction places all cap centers on one latitude.
+For a self-dual cone in $\R^k$, we raise the lower bound for the variance of the conic intrinsic-volume distribution from $k/6$ to $29k/150$. The proof uses the symmetry of the Gaussian coefficients of a Hessian. We apply the same estimate along a Gaussian interpolation with a separate variance in each eigendirection.
+In every dimension $n$, the minimum volume divided by the unit ball volume is at least $\sqrt{37817/54648}$ times the $n$th power of the limiting radius.
+We determine the limiting minimum intrinsic volume radii for proportional degrees. For every $2\le j=o(n)$, their deficit from one is asymptotic to $\beta(j-1)/n$, where $\beta$ is determined by the infimum of the conic variance per dimension.
+For individual bodies the corresponding coefficient is given by the mean projection area. For mixed volumes with the reflected body, a central limit theorem gives the limiting maximum uniformly over all multiplicities. The exact limiting radius remains open.
+
+\section{Spherical polars, cap intersections and constant width}
+
+Let $\kappa_n$ be the volume of the Euclidean unit ball $B^n$, and put
+\[
+ r_n=\inf_K (|K|/\kappa_n)^{1/n},
+\]
+where $K\subset\R^n$ ranges over convex bodies of constant width $2$.
+Thus the support function $h_K(x)=\max_{y\in K}\ip{x}{y}$ satisfies
+$h_K(x)+h_K(-x)=2|x|$.
+Schramm \cite[p.~181, Problem~2]{Sch} asked whether $r_n$ converges and what its limit is.
+His lower bound tends to $\sqrt3-1$.
+The related question of exponential separation from the ball was the subject of
+\href{https://www.mpim-bonn.mpg.de/node/14387/index.html}{Bondarenko's talk at the Max Planck Institute for Mathematics} in July 2025.
+The construction of Arman, Bondarenko, Nazarov, Prymak and Radchenko \cite[Remark~1 and Claim~6]{ABNPR} gives an upper bound of $0.89071158\ldots$ for the upper limit.
+
+Two recent manuscripts address convergence.
+The manuscript curated by Ivanisvili \cite[Theorems~1.1--1.5]{Iva} proves convergence, gives the lower bound $14\sqrt2/25$, characterizes the limit by a farthest-distance integral, and proves sharp rates for several symmetry classes.
+Eriksson's first estimate \cite[Theorem~1]{Eri} has limiting base $(171/200)e^{19/40000}=0.855406\ldots$.
+His subsequent working paper \cite[Theorems~1 and~6]{Er2} proves convergence and the lower bound $0.85607$, and expresses the limit through a family of integrals of Legendre transforms.
+The latter paper also determines the one-dimensional extremum and gives a single-parameter criterion for the upper construction to be sharp \cite[Proposition~8 and Corollary~9]{Er2}.
+
+We give a geometric interpretation of the entire family of integrals after minimization over the dimension and the potential.
+The parameter specifies the largest allowed diameter of a set of centers on the sphere.
+Write $\mu_{n-1}$ for probability surface measure on $\sph^{n-1}\subset\R^n$ and define
+\begin{equation}\label{P}
+ P_n(c,a)=\inf_A\mu_{n-1}\{x:\ip{x}{u}\ge a\ \text{for every }u\in A\},
+\end{equation}
+where $A\ne\varnothing$ is compact in $\sph^{n-1}$ and $\ip{u}{v}\ge c$ for all $u,v\in A$.
+We consider $0<c<1$ and $0\le a<\sqrt c$, and also $(c,a)=(0,0)$.
+At $a=0$ the intersection is the spherical polar of $A$, with the positive sign convention.
+Set
+\begin{equation}\label{polar}
+ p(t)=\lim_{n\to\infty}P_n(1-1/t,0)^{1/n},\qquad 1\le t<\infty.
+\end{equation}
+For a nonempty compact set $A\subset\R^n$ write
+\[
+ A^R=\bigcap_{y\in A}(y+RB^n),\qquad
+ D_n(R)=\inf_{\diam A\le 2}(|A^R|/\kappa_n)^{1/n}\quad(R>0).
+\]
+Schramm \cite[Theorem~2]{Sch} bounded the effective radius of $A^R$ in terms of the diameter and circumradius of $A$.
+The case $R=2$ gives $D_n(2)=r_n$ by completion.
+Write $P(c,a)$ for the limit of $P_n(c,a)^{1/n}$ and $D(R)$ for that of $D_n(R)$, whenever they exist.
+
+\begin{theorem}\label{thm:main}
+All these limits exist.
+The function $p$ is continuous and nondecreasing, and $\log p$ is concave on $(1,\infty)$.
+For each $1\le t<\infty$,
+\begin{equation}\label{maincone}
+ p(t)=\inf_{k\ge1,\ C=C^+\subset\R^k}
+ \left(\sum_{j=0}^k v_j(C)(1-1/t)^{j/2}\right)^{1/k},
+\end{equation}
+where $C^+=\{y:\ip yx\ge0\ \text{for all }x\in C\}$, the $v_j$ are conic intrinsic volumes, and the term for $j=0$ is $v_0(C)$.
+For $0<a<\sqrt c$, writing $d=1-c$, we have
+\begin{equation}\label{transfer}
+ \lim_{n\to\infty}P_n(c,a)^{1/n}
+ =\max_{1\le t\le (1-a^2)/d}
+ p(t)\sqrt{\frac{1-a^2-dt}{1-dt}}.
+\end{equation}
+For $0<R\le\sqrt2$ we have $D(R)=0$. For $R>\sqrt2$,
+\begin{equation}\label{profile}
+ D(R)=\max_{1\le t\le R^2/2}\sqrt{R^2-2t}\,p(t).
+\end{equation}
+Conversely, for $t\ge1$,
+\begin{equation}\label{inverse}
+ p(t)=\inf_{R>\sqrt{2t}}\frac{D(R)}{\sqrt{R^2-2t}}.
+\end{equation}
+In particular,
+\begin{equation}\label{Euclid}
+ r_\infty=\lim_{n\to\infty}r_n
+ =\max_{1\le t\le 2}\sqrt{2(2-t)}\,p(t).
+\end{equation}
+\end{theorem}
+
+In \eqref{P}, $\arccos c$ bounds the diameter of the centers and $\arccos a$ is the radius of the caps.
+At $a=c$ the problem gives the minimum area of spherical bodies of constant width $\arccos c$.
+At $a=0$ the corresponding width is $\pi-\arccos c$.
+Thus \eqref{transfer} recovers the rates for acute widths from those for obtuse widths.
+The passage to \eqref{profile} uses caps whose two chordal scales go to zero in a prescribed ratio.
+Varying $R$ also gives the limiting minima for inner and outer parallel sets of convex bodies of width two.
+Section~\ref{sec:intrinsic} derives the corresponding limits for intrinsic volumes of proportional degree.
+
+Write $\CDF$ for the standard normal distribution function.
+We obtain the following comparisons with the limiting rates in each dimension.
+
+\begin{theorem}\label{thm:finite}
+For the parameters of \eqref{P} and every $n\ge1$,
+\begin{equation}\label{cdfFinite}
+ P_n(c,a)\ge\CDF\big(-\sqrt{-2n\log P(c,a)}\big).
+\end{equation}
+For $R>\sqrt2$,
+\begin{equation}\label{DFinite}
+ D_n(R)^n\ge\sqrt{1-\frac{1}{\sqrt2 R}}\,D(R)^n .
+\end{equation}
+For bodies of width two the bound improves to
+\begin{equation}\label{eq:finite2}
+ r_n^n\ge\sqrt{37817/54648}\,r_\infty^n .
+\end{equation}
+\end{theorem}
+
+The general estimate at $R=2$ gives the factor $0.804019\ldots$.
+The sharper factor in \eqref{eq:finite2} is $0.831871\ldots$.
+Earlier comparisons at radius two have factors $1/4$ in \cite[Remark~3.4]{Iva} and $1/\sqrt2$ in \cite[Theorem~1]{Er2}.
+We keep the quadratic term lost when the supporting line is taken in the squared radius.
+To obtain \eqref{eq:finite2} we also use a restriction on the maximizing parameter in \eqref{Euclid}.
+
+\begin{theorem}\label{thm:bounds}
+Define, for $0\le s<1$,
+\[
+ F(s)=\left(\frac{(\sqrt{2-s^2}-1)(\sqrt{2-s^2}+2)^2}{2+2\sqrt2}\right)^{1/6}.
+\]
+For $t>1$ we have
+\begin{equation}\label{bounds}
+ \sqrt{1-\frac{1}{2t}} F\left(\frac{1}{2t-1}\right)
+ \ \le\ p(t)\ \le\ \frac{1+\sqrt{1-1/t}}{2}.
+\end{equation}
+For $t\ge \tfrac12+5/\sqrt{47}$ we may strengthen the lower bound by replacing $F$ with $F_*$, where $\Delta(s)=(1-(1-s)^8(1+8s))/34560$ and
+\begin{equation}\label{eq:strongF}
+ F_*(s)=(1-s^2)^{19/135}
+      \exp\left(-\frac{7s^2}{270}-\frac{s^4}{280}+\Delta(s)\right),
+ \qquad 0\le s\le\frac{\sqrt{47}}{10}.
+\end{equation}
+In particular $r_\infty>0.86328840$.
+If $I_n$ denotes the supremum of the illumination numbers of constant-width bodies in $\R^n$, then
+\begin{equation}\label{illum}
+ I_n=O\big(n^{3/2}\log(n+1)\,p(2)^{-n}\big),\qquad
+ \frac{1}{p(2)}\le \frac{2}{\sqrt3 F_*(1/3)}<1.17741089 .
+\end{equation}
+\end{theorem}
+
+The first estimate uses the rotation of two independent scores introduced by Eriksson \cite[Section~5]{Er2}.
+The improvement uses Gaussian smoothing of one score.
+It takes account of the spectrum of the mean Hessian and the fact that the matrix being tested is itself a Hessian.
+Section~\ref{sec:scalar} compares the resulting bound with the direct estimate for the variance in Theorem~\ref{thm:variance}.
+The spherical interpretation gives a separate application to illumination.
+Schramm \cite{Ill} used polars of sets of angular diameter $\pi/3$.
+Prymak discussed Schramm's bound for the same illumination number at \href{https://imath.kiev.ua/~topology/conf/agma2023/contents/en/program.php}{Algebraic and Geometric Methods of Analysis} in 2023
+(\href{https://imath.kiev.ua/~topology/conf/agma2023/contents/slides/prymak/prymak.pdf\#page=23}{slides, PDF p.~23}).
+For this illumination problem the polar bound of
+Pullagurla \cite[Theorem~2]{Pul} gives the base
+$(19270714761/9170560000)^{1/4}=1.20399724\ldots$.
+The subsequent preprint \cite[p.~32, Theorem~15]{Kol} reduces it
+to $1.18468$ by a choice of pole and a latitude estimate.
+Its theorem treats both illumination and Borsuk partitions.
+Our comparison in \eqref{illum} concerns illumination.
+For spherical volume, Hall, Prymak and Sujsuntinukul \cite[Theorem~1.1]{HPS} proved exponential bounds at every fixed width, including the obtuse-width upper bound in \eqref{bounds} after normalization.
+Existence of the corresponding width limits follows from \cite[Theorem~1.4]{Iva}.
+Radchenko's inequality for self-dual cones \cite{Rad} gives $P_n(0,0)=2^{-n}$, hence $p(1)=1/2$.
+Only statements using this endpoint value require his theorem.
+The working notes for Nazarov Problem N122 \cite[lines 61 and 93]{N122} conjecture that, among self-dual cones of each fixed dimension, the orthant minimizes the generating polynomial of the conic intrinsic volumes at every argument in $[0,1]$.
+By \eqref{maincone} and continuity, this is equivalent to equality in the upper bound of \eqref{bounds} for every $t>1$.
+Section~\ref{sec:question} relates the conjecture at a single argument to Schramm's limit.
+
+\begin{theorem}\label{thm:variance}
+Let $J$ have the conic intrinsic-volume distribution of a closed convex cone $C\subset\R^k$, so that $\Prob\{J=j\}=v_j(C)$. Put $A_C=\E\,D\Pi_C(g)$ for the derivative of the metric projection at a standard Gaussian vector $g$, and put $a=\tr(A_C-A_C^2)$. Then
+\begin{align}
+ \operatorname{Var}J&\ge a-\frac{k}{6}\big(\sqrt{1+4a/k}-1\big),\label{eq:varall}\\
+ \operatorname{Var}J&\ge\frac{29}{150}\,k
+ \quad\text{if } C=C^+.\label{eq:varself}
+\end{align}
+\end{theorem}
+
+Kabluchko \cite[Propositions~5.3 and~5.12, (5.13), (5.23), (5.34)]{Kab} gives $\operatorname{Var}J\ge2a/3$ and $A_C=I/2$ for self-dual cones. The right side of \eqref{eq:varall} exceeds $2a/3$ whenever $a>0$. In the self-dual case we also exploit parity, raising the bound from $k/6$ to $0.193333\ldots\,k$. The orthant has variance $k/4$. For the opposite extremum Kabluchko \cite[Theorem~1.3 and Corollary~1.7]{KabCirc} proves maximality of circular cones in convex order at fixed statistical dimension and of Lorentz cones for variance in fixed ambient dimension.
+The gain comes from a constraint on the first Gaussian coefficients of a Hessian: a nonzero linear term forces a deficit in the affine approximation of a matrix contraction. We prove the matrix estimate in Section~\ref{sec:tensor} and use it again away from the origin in Section~\ref{sec:spectral}.
+
+There is a further link between the conic and Euclidean problems.
+For a self-dual cone in $\R^k$ put $\nu_C=k^{-1}\operatorname{Var}J$ and define
+\begin{equation}\label{eq:nu}
+ \nu_*=\inf_{k\ge1,\ C=C^+\subset\R^k}\nu_C,\qquad
+ \beta=\frac14-\frac{\nu_*}{2},\qquad \frac18\le\beta\le\frac{23}{150}.
+\end{equation}
+The bounds on $\beta$ follow from the orthant and \eqref{eq:varself}.
+For $1\le j\le n$ let $d_{n,j}$ be the minimum of $(V_j(K)/V_j(B^n))^{1/j}$ over bodies of width two in $\R^n$, where $V_j$ is the $j$th intrinsic volume.
+The minimum exists by compactness after translation.
+We show in Theorem~\ref{thm:intrinsic} that $d_{n,j}$ tends to a limit $d(\theta)$ whenever $j/n\to\theta\in[0,1]$.
+
+\begin{theorem}\label{thm:small}
+For every sequence $2\le j=j_n=o(n)$,
+\begin{equation}\label{eq:small}
+ \lim_{n\to\infty}\frac n{j-1}\big(1-d_{n,j}\big)=\beta .
+\end{equation}
+In particular the right derivative $d'(0+)$ exists and equals $-\beta$.
+The same constant occurs in the expansion
+\begin{equation}\label{eq:large}
+ D(R)=R-1-\frac{\beta}{R-1}+O(R^{-2})\qquad(R\to\infty).
+\end{equation}
+\end{theorem}
+
+For example, by Kubota's formula the least mean area of a two-dimensional orthogonal projection, divided by $\pi$, is $1-2\beta/n+o(n^{-1})$.
+Thus the value $1/8$ for the slope magnitude is equivalent to the lower bound $k/4$ for the variance on every self-dual cone.
+For fixed degrees a polynomial factor in the comparison of volumes would obscure the second coefficient. We recover it by bounding the volume polynomial on a complex disk.
+
+The same method relates all degrees $2\le j=o(n)$ of an individual body to its mean projection area.
+Write $a_j(K)=V_j(K)/V_j(B^n)$ and put
+\[
+ b_K=\tfrac12(n-1)\big(1-a_2(K)\big).
+\]
+
+\begin{theorem}\label{thm:univ}
+For every sequence of bodies $K\subset\R^n$ of width two and every $2\le j=o(n)$,
+\begin{equation}\label{eq:univ}
+ -\log a_j(K)=\big(b_K+o(1)\big)\frac{j(j-1)}{n}.
+\end{equation}
+The maximum of $b_K$ tends to $\beta$.
+\end{theorem}
+
+Thus two bodies with the same mean area of planar projections have asymptotically equal normalized intrinsic volumes at every degree of order $\sqrt n$.
+The proof uses two expansions of the parallel-volume polynomial. One compares the extremal value with the conic transform. The other uses the support function of an individual body and gives a central limit theorem for its mixed volumes with its reflection (Corollary~\ref{cor:mix}).
+
+A related extremal problem asks for the largest mixed volume of a body of width two with its reflection. Here the normalization is the fixed volume of $(K-K)/2=B^n$.
+For $0\le j\le n$ write
+\[
+ M_{n,j}(K)=\frac{V(K[j],(-K)[n-j])}{\kappa_n},\qquad
+ x_{n,j}=\frac{2j-n}{\sqrt n},
+\]
+where the brackets specify the multiplicities in the mixed volume.
+
+\begin{theorem}\label{thm:reflected}
+With $\gamma=1-2\beta=1/2+\nu_*$, define
+\[
+ \Psi(x)=
+ \begin{cases}
+  \gamma^{-1/2}\exp\big((1-1/\gamma)x^2/2\big),& |x|\le\sqrt\gamma,\\
+  |x|^{-1}\exp\big((x^2-1)/2\big),& \sqrt\gamma\le |x|\le1,\\
+  1,& |x|\ge1 .
+ \end{cases}
+\]
+Uniformly for $0\le j\le n$, the maximum over bodies of width two satisfies
+\[
+ \max_K M_{n,j}(K)=\Psi(x_{n,j})+o(1)\qquad(n\to\infty).
+\]
+\end{theorem}
+
+In particular the central maximum tends to $\gamma^{-1/2}$, between $2/\sqrt3$ and $\sqrt{75/52}$. At distance at least $\sqrt n/2$ from the middle, the ball is asymptotically optimal.
+The transition comes from optimizing a ratio of two Gaussian densities. The possible variances in that ratio form an interval since a body can be mixed with a ball.
+
+Here is the obstacle in the converse part of \eqref{transfer}.
+A direct product of admissible vectors controls the sum of their energies, but the squared length can fall short of its target by a fixed fraction.
+In the Euclidean problem one can fill unused energy in an extra orthant of negligible relative dimension \cite[Section~4.2]{Er2}.
+On the sphere, normalizing a short vector can destroy the bound on its angles with the other vectors.
+We first replace the potentials by squared projection lengths onto self-dual cones, at an asymptotically negligible cost in dimension.
+Taking unit vectors in products of these cones then fixes all the lengths simultaneously.
+The resulting construction works in every sufficiently large ambient dimension.
+
+\section{Convex functions with prescribed even part}\label{sec:dual}
+
+We use the potentials of \cite[Lemma~5 and (7)--(10)]{Er2}, allowing translations and the parameter $t=1$.
+Write $q(x)=|x|^2/2$ in every dimension, and let $\U_k$ consist of the finite convex functions on $\R^k$ satisfying
+\begin{equation}\label{balance}
+ U(z)+U(-z)=q(z).
+\end{equation}
+We use the Legendre transform $f^*(y)=\sup_z(\ip{y}{z}-f(z))$.
+For $U\in\U_k$ put $W=U^*$ and, for $t\ge1$, set
+\begin{align}
+ V_t(x)&=\sup_{y\in\dom W}\big\{q(x-y)-tW(y)\big\},\label{V}\\
+ Z_U(t)&=(2\pi)^{-k/2}\int_{\R^k}e^{-V_t(x)}\,dx,
+ \qquad \ell_U(t)=k^{-1}\log Z_U(t).\label{Z}
+\end{align}
+We set $\log 0=-\infty$ temporarily.
+The variational quantity is
+\begin{equation}\label{analytic}
+ b(t)=\inf_{k\ge1,\ U\in\U_k} Z_U(t)^{1/k}.
+\end{equation}
+Our main analytic assertion is $b(t)=p(t)$ for every $t\ge1$.
+In \cite{Er2} the functions are normalized by $U\ge0$.
+Subtracting the linear part at the origin gives this normalization without changing $Z_U(t)$.
+We include the basic facts for the endpoint and to specify the role of translations.
+
+\begin{lemma}\label{lem:duality}
+The gradient of $U$ is $1$-Lipschitz, $W-q$ is convex, and $W$ has minimum zero at $y_0=\nabla U(0)$.
+For $y,y'\in\dom W$,
+\begin{equation}\label{pair}
+ W(y)+W(y')\ge q(y-y').
+\end{equation}
+Furthermore
+\begin{equation}\label{g}
+ V_t=g_t^*,\qquad g_t(z)=q(z)-tU(-z/t),\qquad V_1=W.
+\end{equation}
+The functions $Z_U$ are nondecreasing, continuous and log-concave on $[1,\infty)$, with values at most one.
+\end{lemma}
+
+\begin{proof}
+Both $U$ and $q-U$ are convex. Convolving with a smooth symmetric probability kernel gives Hessian bounds between $0$ and $I$.
+Local uniform convergence and compactness of the gradients on compact sets give the gradient assertion.
+Since $U(0)=0$, the minimum of $W$ is as stated.
+The bound $U(z+h)\le U(z)+\ip{\nabla U(z)}h+q(h)$ implies
+\[
+ W(y)\ge \ip{y}z-U(z)+q(y-\nabla U(z)).
+\]
+Taking the supremum in $z$ gives equality, since the same supremum without the last term is $W(y)$.
+After subtracting $q(y)$ the right side is a supremum of affine functions of $y$.
+Testing $W(y)$ and $W(y')$ at $z$ and $-z$ gives
+$W(y)+W(y')\ge\ip{y-y'}z-q(z)$, proving \eqref{pair}.
+
+Expanding $q(x-y)$ as a supremum of affine functions and interchanging the two suprema proves \eqref{g}. At $t=1$, \eqref{balance} gives $g_1=U$.
+The functions $V_t(x)$ are jointly convex in $(x,t)$ by \eqref{V}, decrease in $t$, and dominate $q(x-y_0)$.
+Prékopa's theorem \cite{Pre} gives log-concavity.
+After subtracting the linear part of $U$ at zero one has $0\le U\le q$.
+For $t>1$, the identity $g_t(z)=(1-1/t)q(z)+tU(z/t)$ gives
+\[
+ (1-1/t)q\le g_t\le q,\qquad
+ q\le V_t\le q/(1-1/t).
+\]
+The right limit of $V_t$ at $1$ equals $V_1$ by \eqref{V}, including where $V_1=+\infty$.
+The same representation gives continuity in $t>1$ by finiteness and convexity.
+Dominated convergence proves continuity of $Z_U$.
+\end{proof}
+
+Adding $\ip{\beta}{\cdot}$ to $U$ replaces $W(y)$ by $W(y-\beta)$ and $V_t(x)$ by $V_t(x-\beta)$.
+In particular $b(t)\ge\sqrt{1-1/t}$ for $t>1$ and $b(t)\to1$ as $t\to\infty$.
+An infimum of continuous log-concave functions is upper semicontinuous and log-concave.
+It follows that $b$ is continuous in the interior and, by monotonicity, right continuous at $1$.
+For later use, $b(t)<1$ at finite $t$, as is seen by taking $U=q/2$.
+For $\rho>0$ the dilation
+\[
+ U_\rho(z)=\rho U(z/\sqrt\rho)
+\]
+belongs to $\U_k$ and induces the same dilation on $W$ and $V_t$.
+
+The following form of \cite[Lemma~5]{Er2} avoids translating the prescribed set.
+We give a proof by taking a convex envelope in the dual variable.
+
+\begin{lemma}\label{lem:extension}
+If a nonempty compact set $A\subset\R^k$ has diameter at most $D$, some $U\in\U_k$ satisfies $U^*(y)\le D^2/4$ for all $y\in A$.
+\end{lemma}
+
+\begin{proof}
+Put $f=h_A-D^2/4$. Then
+\[
+ f(z)+f(-z)\le D|z|-D^2/2\le q(z).
+\]
+Let $C$ be the convex envelope of $B(z)=q(z)-f(-z)$.
+Since $f$ is convex, $f\le C\le B$.
+For every $z,h$ we have $B(z+h)+B(z-h)-2B(z)\le |h|^2$.
+The same inequality holds for $C$. Indeed, take any finite convex combination of points with barycenter $z$ for which the average of $B$ is at most $C(z)+\eps$, translate all the points by $h$ and by $-h$, and let $\eps\downarrow0$.
+Thus $q-C$ is midpoint convex and continuous, hence convex.
+Now
+\[
+ U(z)=\tfrac12\big(C(z)+q(z)-C(-z)\big)
+\]
+is convex, satisfies \eqref{balance}, and dominates $f$.
+For each $y\in A$ this last inequality gives the required bound by conjugation.
+\end{proof}
+
+\section{A lower bound for intersections}
+
+Let $X$ have the standard Gaussian distribution $\gamma_n$ on $\R^n$.
+For $A$ as in \eqref{P} put
+\[
+ H(x)=h_A(-x)+a|x|,\qquad F_A(s)=\Prob\{H(X)\le s\}.
+\]
+By homogeneity $F_A(0)$ is the probability in \eqref{P} for this $A$.
+The supporting-line argument of \cite[Lemma~5.2]{Iva} compares it with a Laplace transform up to a polynomial factor.
+Applying a supporting line after the Gaussian quantile transform gives the finite-dimensional form we need.
+
+\begin{lemma}\label{lem:Laplace}
+There is a unit vector $e$ with $\ip eu\ge\sqrt{c+(1-c)/(n+1)}>a$ for all $u\in A$.
+Writing $F_A(0)=\CDF(-z)$, we have $z\ge0$ and
+\begin{equation}\label{lap}
+ \inf_{\lambda>0}\E e^{-\lambda H(X)}\le e^{-z^2/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $u_0$ be the point of smallest norm in $\operatorname{conv} A$.
+By Carathéodory's theorem, $u_0=\sum_i\alpha_i u_i$ for at most $n+1$ points of $A$ and convex weights $\alpha_i$.
+Thus $|u_0|^2\ge c+(1-c)\sum_i\alpha_i^2\ge c+(1-c)/(n+1)$.
+The projection inequality gives the assertion with $e=u_0/|u_0|$.
+
+Since $H(e)<0<H(-e)$, every real $s$ satisfies $0<F_A(s)<1$.
+Testing any $u\in A$ gives $F_A(0)\le1/2$.
+By Ehrhard's inequality \cite[p.~292, Theorem~3.2]{Ehr},
+$s\mapsto\CDF^{-1}(F_A(s))$ is concave.
+Indeed a convex combination of two sublevel sets lies in the sublevel set at the corresponding combination of levels.
+A supporting line at zero has the form $-z+\alpha s$ with $\alpha>0$, since $F_A(s)\to1$ at infinity.
+For $G$ standard normal on the line,
+\[
+ \Prob\{H(X)\le s\}\le\CDF(\alpha s-z)
+   =\Prob\{(G+z)/\alpha\le s\}.
+\]
+Hence $\E e^{-\lambda H(X)}\le
+\exp(-\lambda z/\alpha+\lambda^2/(2\alpha^2))$ for $\lambda>0$.
+Take $\lambda=\alpha z$ if $z>0$, and let $\lambda\downarrow0$ if $z=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:lower}
+Write $d=1-c$.
+If $a>0$ and $1\le t<(1-a^2)/d$, put
+\[
+ m(t)=\frac{1-dt}{1-a^2-dt}.
+\]
+For $a=0$ take $m(t)=1$ for $1\le t\le1/d$.
+Then, with $\beta=b(t)/\sqrt{m(t)}$,
+\begin{equation}\label{lower}
+ P_n(c,a)\ge \CDF\big(-\sqrt{-2n\log\beta}\big),\qquad
+ \liminf_{n\to\infty} P_n(c,a)^{1/n}\ge\beta .
+\end{equation}
+For $\beta=0$ the probability bound is read as zero.
+\end{proposition}
+
+\begin{proof}
+The Euclidean diameter of $A$ is at most $\sqrt{2d}$.
+Choose $U$ by Lemma~\ref{lem:extension}, so $W\le d/2$ on $A$.
+Testing \eqref{V} at points of $A$ yields, for $r>0$,
+\[
+ V_t(rx)\ge r^2q(x)+r h_A(-x)+(1-dt)/2.
+\]
+Fix $\lambda>0$, write $m=m(t)$ and put $r=m/\lambda$.
+Then
+\begin{equation}\label{square}
+ q(x)+\lambda H(x)\le(\lambda/r)V_t(rx).
+\end{equation}
+Indeed, the difference is bounded below by
+$(m-1)q(x)-\lambda a|x|+\lambda^2(1-dt)/(2m)$, which is nonnegative since $(m-1)(1-dt)=ma^2$.
+With $\rho=\lambda/r$, the right side of \eqref{square} is the potential associated to $U_\rho$ at $\sqrt m\,x$.
+Integration gives
+$\E e^{-\lambda H(X)}\ge m^{-n/2}Z_{U_\rho}(t)\ge m^{-n/2}b(t)^n$.
+Lemma~\ref{lem:Laplace} gives $\beta^n\le e^{-z^2/2}$, which proves the first inequality uniformly in $A$.
+For fixed $0<\beta<1$, the normal tail at $\sqrt{-2n\log\beta}$ has $n$th root tending to $\beta$.
+For example, integrating the normal density from $x$ to $x+(1+x)^{-1}$ gives a lower bound $C e^{-x^2/2}/(1+x)$ for $x\ge0$, with an absolute $C>0$.
+\end{proof}
+
+
+\section{Intrinsic volumes of self-dual cones}
+\label{sec:cone}
+
+For a closed convex cone $C\subset\R^k$ let $C^+=\{y:\ip xy\ge0\text{ for all }x\in C\}$.
+Write $\Pi_C$ for nearest-point projection and $v_0(C),\ldots,v_k(C)$ for the conic intrinsic volumes, normalized to sum to one.
+For polyhedral cones, $v_j(C)$ is the probability that a standard Gaussian projects to the relative interior of a $j$-dimensional face.
+For general cones we use their continuous extension.
+We call $C$ self-dual when $C=C^+$.
+Such a cone spans the space since a vector orthogonal to it would belong to the cone along with its negative.
+In particular it has nonempty interior, and $v_0(C)=\Prob\{G\in-C\}>0$ for a standard Gaussian $G$, by the zero projection criterion and the master Steiner formula.
+The generating polynomial $\mathcal W_C(h)=\sum_{j=0}^k v_j(C)h^j$ is the conic Wills functional in the normalization of \cite[Proposition~4.6 and Remark~4.7]{MT}.
+
+\begin{theorem}\label{thm:cone}
+For $1\le t<\infty$, with $h=\sqrt{1-1/t}$,
+\begin{equation}\label{eq:cone}
+ b(t)=\inf_{k\ge1,\ C=C^+\subset\R^k}\mathcal W_C(h)^{1/k}.
+\end{equation}
+\end{theorem}
+
+A general function in \eqref{analytic} need have no homogeneity.
+We turn a repeated sum of such functions into a single cone by adding one coordinate.
+The height in that coordinate is chosen from the mean of a convex cost.
+A supporting line for a logarithmic integral allows us to compare the two potentials by testing the projection at just one random point of the cone.
+
+\begin{proof}
+For $U\in\U_k$ and $0<h<1$, define
+\[
+ g(z)=U(z)+h^2 U(-z)=q(z)-(1-h^2)U(-z),\qquad V=g^*,
+\quad
+ \mathcal I(g)=(2\pi)^{-k/2}\int e^{-V}.
+\]
+The infimum of $\mathcal I(g)^{1/k}$ equals $b(t)$, since \eqref{g} has this form after replacing $U(z)$ by $t^2U(z/t)$, a bijective dilation of $\U_k$.
+When $C=C^+$, the projection decomposition
+$z=\Pi_C z-\Pi_C(-z)$ has orthogonal summands.
+Indeed, the variational inequality for $p=\Pi_C z$ gives $p-z\in C^+=C$ and $\ip{p-z}p=0$, whence $p-z=\Pi_C(-z)$.
+Thus $U_C(z)=q(\Pi_C z)$ belongs to $\U_k$, since
+\[
+ q(\Pi_C z)=\sup_{y\in C}\{\ip zy-q(y)\}.
+\]
+For the associated function $g_C$ we have
+\[
+ g_C^*(x)=q(\Pi_C x)+h^{-2}q(\Pi_C(-x)).
+\]
+This follows by testing the gradient of $g_C$ at $\Pi_C x-h^{-2}\Pi_C(-x)$, using $\nabla U_C=\Pi_C$.
+By the master Steiner formula \cite[Corollary~3.2]{MT},
+\[
+ \mathcal I(g_C)
+ =\E\exp\big(-(h^{-2}-1)q(\Pi_C(-G))\big)
+ =\sum_{j=0}^k v_j(C) h^j ,
+\]
+where $G$ is a standard Gaussian.
+This proves one direction of \eqref{eq:cone}.
+
+For the other direction fix any $U$, subtracting a linear form so that $\nabla U(0)=0$.
+This leaves $\mathcal I(g)$ unchanged.
+Then $W=U^*\ge q$ and $v=W-q\ge0$.
+Use a random vector $X$ of density proportional to $e^{-V}$ and set
+\[
+ Z=\nabla V(X),\qquad Y=\nabla U(-Z),\qquad d=\E v(Y).
+\]
+The Hessian bounds $h^2 I\le\nabla^2 g\le I$ hold in the sense of convexity, so $V$ is continuously differentiable with $1/h^2$-Lipschitz gradient.
+Since $V\ge q$, $|Z|\le |X|/h^2$, $|Y|\le|Z|$ and
+$W(Y)=-\ip ZY-U(-Z)\le |Z|^2$, all displayed variables have finite second moments, including $v(Y)$.
+
+Take $N$ independent copies, written in blocks with subscripts $i$.
+Use independent $\xi\sim N(0,1)$ for one further coordinate.
+Let $\epsilon_N=N^{-1/4}$ and $R_N=\sqrt{2N(d+\epsilon_N)}$.
+The set
+\[
+ A_N=\left\{(y_1,\ldots,y_N,R_N):\sum_i v(y_i)\le N(d+\epsilon_N)\right\}
+\]
+has pairwise nonnegative inner products by \eqref{pair}, which states precisely that $v(y)+v(y')\ge-\ip y{y'}$.
+Extend this set to a maximal subset of $\R^{Nk+1}$ with the same property by taking unions of chains.
+Such a set $C_N$ coincides with its positive dual by maximality, and is therefore a closed convex cone.
+
+Set $G_N(z,\xi)=\sum_i g(z_i)+q(\xi)$ and compare $G_N$ with $g_{C_N}$.
+Here $\mathcal I$ is defined by the same integral also for $G_N$ and for the interpolating potentials.
+The last coordinate contributes a factor one to $\mathcal I(G_N)$.
+We use the supporting-line inequality
+\begin{equation}\label{eq:cone-line}
+ \log\mathcal I(g_{C_N})-N\log\mathcal I(g)
+ \le \E\big[(g_{C_N}-G_N)(Z_1,\ldots,Z_N,\xi)\big].
+\end{equation}
+Indeed $\log\mathcal I((1-\lambda)G_N+\lambda g_{C_N})$ is concave by Prékopa's theorem, since the conjugate is a supremum of jointly affine functions of the argument and $\lambda$.
+Its right derivative at zero is the right side of \eqref{eq:cone-line}, by differentiation at the unique optimizer.
+The common strong convexity bound $h^2 I$ bounds the optimizer's norm by $1/h^2$ times the norm of the argument, and the conjugates dominate $q$, justifying integration of this derivative.
+
+On the event $E_N=\{\sum_i v(Y_i)\le N(d+\epsilon_N)\}$, the point $(Y_1,\ldots,Y_N,R_N)$ belongs to $C_N$.
+In the variational formula for the projection this gives
+\begin{align*}
+ q(\Pi_{C_N}(-Z_1,\ldots,-Z_N,-\xi))
+ &\ge \sum_i\big(-\ip{Z_i}{Y_i}-q(Y_i)\big)-\xi R_N-q(R_N)\\
+ &=\sum_i U(-Z_i)+\sum_i v(Y_i)-\xi R_N-N(d+\epsilon_N).
+\end{align*}
+Here $q(R_N)=R_N^2/2$.
+It follows on $E_N$ that the integrand on the right of \eqref{eq:cone-line} is at most
+\[
+ (1-h^2)\left(N(d+\epsilon_N)-\sum_i v(Y_i)+\xi R_N\right).
+\]
+Its contribution from this event is bounded above by $O(N\epsilon_N+\sqrt N)$ by independence and the variance bound for the sum.
+On the complementary event the integrand is at most $\sum_i q(Z_i)$, since $0\le U\le q$.
+Chebyshev's inequality gives $\Prob(E_N^c)=O(N^{-1/2})$, so this remaining contribution is $O(N^{3/4})$ by Cauchy--Schwarz, using $\|\sum_i q(Z_i)\|_2\le N\|q(Z)\|_2$.
+We conclude
+\[
+ \limsup_{N\to\infty}\mathcal W_{C_N}(h)^{1/(Nk+1)}
+ \le \mathcal I(g)^{1/k}.
+\]
+Taking the infimum proves \eqref{eq:cone} for $t>1$.
+Both sides are right continuous at $t=1$, being nondecreasing infima of continuous functions.
+\end{proof}
+
+\section{A converse construction on one latitude}\label{sec:converse}
+
+Fix $0<a<\sqrt c$, put $d=1-c$, and for $1\le t\le T_a=(1-a^2)/d$ write
+\[
+ L_a(t)=\sqrt{\frac{1-a^2-dt}{1-dt}} .
+\]
+For a self-dual cone $C\subset\R^k$ put
+\[
+ b_C(t)=\mathcal W_C\big(\sqrt{1-1/t}\big)^{1/k}.
+\]
+Theorem~\ref{thm:cone} says $b(t)=\inf_C b_C(t)$.
+The logarithm of $b_C$ is concave by Lemma~\ref{lem:duality}, because $U_C=q(\Pi_C\,\cdot)$ is homogeneous of degree two, so the dilation used in Theorem~\ref{thm:cone} leaves it unchanged.
+Also $\log L_a$ is concave on $[1,T_a)$.
+Indeed its derivative is
+$-da^2/(2(1-dt)(1-a^2-dt))$.
+
+\begin{lemma}\label{lem:minimax}
+With the infimum over self-dual cones in arbitrary dimensions, we have
+\[
+ \inf_C \max_{1\le t\le T_a} b_C(t)L_a(t)
+ =\max_{1\le t\le T_a} b(t)L_a(t).
+\]
+\end{lemma}
+
+\begin{proof}
+The left side dominates the right side.
+Let $R$ strictly exceed the right side.
+By compactness and Theorem~\ref{thm:cone}, finitely many cones $C_i$ suffice to make
+$\min_i b_{C_i}(t)L_a(t)<R$ throughout the interval.
+Write $f_i=\log b_{C_i}+\log L_a$.
+The minimum of the $f_i$ is concave and its maximum is attained away from $T_a$, since $L_a$ vanishes there.
+At an interior maximizer, the right derivative is the smallest derivative of an active function, and the left derivative is the largest. Thus a convex combination of active functions has derivative zero there.
+If the maximizer is $1$, an active function has nonpositive right derivative there.
+These one-sided statements follow by taking the minimum of the finitely many active difference quotients, allowing infinite right derivatives at $1$.
+In either case the resulting convex combination has maximum strictly less than $\log R$.
+We may approximate its weights by $m_i k_i/\sum_j m_j k_j$, where $k_i$ is the dimension of $C_i$ and $m_i$ are nonnegative integers.
+The strict bound persists because each $\log b_{C_i}$ is bounded on the compact interval and the term $\log L_a$ is common to all the functions.
+The product of $m_i$ copies of each $C_i$ is self-dual and realizes this combination, since the integrals in Theorem~\ref{thm:cone} multiply.
+\end{proof}
+
+\begin{proposition}\label{prop:converse}
+For every self-dual cone $C\subset\R^k$,
+\begin{equation}\label{upper}
+ \limsup_{n\to\infty}P_n(c,a)^{1/n}
+ \le \max_{1\le t\le T_a} b_C(t)L_a(t).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $m=n-1=Nk+e$ with $0\le e<k$.
+Consider the self-dual cone $D=C^{\times N}\times\R_+^e\subset\R^m$ and the centers
+\[
+ A=\{(\sqrt d\,u,\sqrt c):u\in D\cap\sph^{m-1}\}.
+\]
+They are unit vectors with pairwise inner products at least $c$.
+For a standard Gaussian $(x,y)\in\R^m\times\R$ the cap event for this set is
+\begin{equation}\label{eq:latitude}
+ \sqrt c\,y\ge a\,|(x,y)|+\sqrt d\,\sup_{u\in D\cap\sph^{m-1}}\ip{-x}u.
+\end{equation}
+Put $S=|\Pi_D(-x)|$.
+The supremum equals $S$ when $S>0$ by the projection decomposition.
+At $S=0$ equality can fail.
+For example, if $D$ is an orthant with all coordinates nonnegative and $x$ has strictly positive coordinates, the supremum is $-\min_i x_i$.
+In general at $S=0$ it is at least $-|x|/\sqrt N$, since $D$ contains $N$ orthogonal unit vectors, one from each block.
+Consequently for any fixed $0<a_0<a_1<a$, for all large $n$ the event implies
+\[
+ \sqrt c\,y\ge a_1 |(x,y)|+\sqrt d\,S .
+\]
+
+For $A_1>0$ and $B_1\ge0$ the minimum over $0\le\theta<1$ of
+$A_1^2/(1-\theta)+B_1^2/\theta$ is $(A_1+B_1)^2$, attained at $\theta=B_1/(A_1+B_1)$ with the convention $0/0=0$.
+Apply this with $A_1=a_1|(x,y)|$ and $B_1=\sqrt d\,S$, ignoring the null event $(x,y)=0$.
+The minimizing parameter lies in $[0,1-a_1^2/c]$ because $cy^2\le c|(x,y)|^2$.
+Round it upward to a positive point of a fixed finite mesh so fine that the rounded $\theta'$ satisfies
+\[
+ \theta'<1-a_0^2/c,\qquad \frac{a_0^2}{1-\theta'}\le\frac{a_1^2}{1-\theta}.
+\]
+Indeed, use positive multiples of a step smaller than $(a_1^2-a_0^2)/c$ and the fact that $1-\theta\ge a_1^2/c$.
+Then $\theta'-\theta<(1-\theta)(1-a_0^2/a_1^2)$, as required.
+The other term decreases on rounding upward.
+Writing $\theta$ again for the rounded point, we obtain, for at least one mesh point,
+\begin{equation}\label{eq:rounded}
+ y\ge0,\qquad
+ cy^2\ge\frac{a_0^2}{1-\theta}(|x|^2+y^2)+\frac d\theta S^2 .
+\end{equation}
+
+For a fixed mesh point set $A_0=a_0^2/(1-\theta)$ and $B_0=d/\theta$.
+Conditional on $x$, the Gaussian upper tail bounds the probability of \eqref{eq:rounded} by
+$\exp(-(A_0|x|^2+B_0 S^2)/(2(c-A_0)))$.
+Integrate in $x$ and substitute $x=\sqrt{1-A_0/c}\,w$.
+The resulting upper bound is
+\begin{align*}
+ &(1-A_0/c)^{m/2}
+     \E\exp\left(-\frac{B_0}{2c}|\Pi_D(-G)|^2\right)\\
+ &\hspace{12mm}=(1-A_0/c)^{m/2}\,
+             \mathcal W_D\left(\sqrt{\frac{c\theta}{d+c\theta}}\right)
+ \qquad(G\sim\gamma_m),
+\end{align*}
+by the master Steiner formula.
+For $t=1+c\theta/d$ we have $1-dt=c(1-\theta)$, so the first factor is $L_{a_0}(t)^m$ and the second is at most $b_C(t)^{Nk}$, since the remaining orthant factor is at most one.
+Taking the union over the fixed mesh and passing to $n$th roots therefore gives
+\[
+ \limsup_{n\to\infty}P_n(c,a)^{1/n}
+ \le\max_{1\le t\le T_{a_0}} b_C(t)L_{a_0}(t).
+\]
+Let $a_0\uparrow a$, choosing $a_1$ between them before each limit in $n$.
+The right sides converge by continuity, extending the functions by zero past their upper endpoints on a common compact interval strictly below $1/d$.
+This proves \eqref{upper}.
+\end{proof}
+
+Combining Proposition~\ref{prop:converse}, Lemma~\ref{lem:minimax} and Proposition~\ref{prop:lower}, we get
+\begin{equation}\label{before}
+ \lim_{n\to\infty}P_n(c,a)^{1/n}
+ =\max_{1\le t\le T_a} b(t)\sqrt{\frac{1-a^2-dt}{1-dt}}
+ \qquad(0<a<\sqrt c).
+\end{equation}
+
+\section{Polars and bodies of constant width}\label{sec:width}
+
+\subsection{Height zero}
+
+For $0<c<1$ and any admissible $A$, take the vector $e$ from Lemma~\ref{lem:Laplace}, so that $\ip eu\ge\sqrt c$ for $u\in A$.
+If $x$ belongs to the positive polar cone and $|x|\le2\sqrt n$, then
+\[
+ x+\beta\sqrt n\,e,\qquad \beta=\frac{2a}{\sqrt c-a},
+\]
+belongs to the cone of the intersection at height $a$.
+Indeed the inner products are at least $\beta\sqrt{cn}=a(2+\beta)\sqrt n$.
+On translating these points the Gaussian density decreases by a factor of at most $\exp((2\beta+\beta^2/2)n)$.
+Independence of radius and direction therefore gives
+\[
+ P_n(c,a)\ge e^{-(2\beta+\beta^2/2)n}\gamma_n(2\sqrt n B^n)P_n(c,0).
+\]
+Use \eqref{before} and $b(t)\le b(1/d)$ for $t\le1/d$, then let $a\downarrow0$.
+Together with \eqref{lower} at $t=1/d$ this proves
+\begin{equation}\label{eqpolar}
+ \lim_{n\to\infty}P_n(c,0)^{1/n}= b(1/(1-c)).
+\end{equation}
+At $c=0$ use \eqref{lower} at $t=1$ for the lower bound and $P_n(0,0)\le P_n(c,0)$ for the upper bound, followed by right continuity of $b$ at $1$.
+This proves $p=b$ in \eqref{polar} and hence \eqref{transfer} and \eqref{maincone} by Theorem~\ref{thm:cone}.
+Continuity and concavity follow from Section~\ref{sec:dual}.
+Maximizing the finite-dimensional bound of Proposition~\ref{prop:lower} gives \eqref{cdfFinite} in all cases.
+
+For completeness, if $0<c<1$ and $a\ge\sqrt c$ the limiting rate is zero.
+Take $n$ unit vectors with Gram matrix $(1-c)I+c\mathbf 1\mathbf 1^{\mathsf T}$.
+Their mean has norm $\sqrt{c+(1-c)/n}$.
+The intersection lies in a cap of height at least $\sqrt{c/(c+(1-c)/n)}$ about the normalized mean.
+The $n$th root of its measure tends to zero, for instance by comparison with any fixed cap of positive angular radius followed by letting that radius decrease to zero.
+
+\subsection{Spherical width}
+
+A spherical convex body is a closed, geodesically convex subset of an open hemisphere with nonempty interior relative to the sphere.
+For such a body $K\subset\sph^{n-1}$ write
+$K^\circ=\{x\in\sph^{n-1}:\ip xu\ge0\text{ for all }u\in K\}$.
+The width at a supporting hemisphere of center $x$ is the minimum of
+$\pi-\arccos\ip xy$ over $y\in K^\circ$.
+A body has constant width $w$ if this minimum is $w$ for all supporting hemispheres.
+Let $s_n(w)$ be the infimum of $\mu_{n-1}(K)$ for such bodies.
+Here $n$ denotes the dimension of the ambient space.
+
+For $0<w\le\pi/2$, completion and polarity \cite[Theorem~1 and Lemma~2.3]{HW}, \cite[Theorem~2]{Las}, in the form of \cite[Lemma~5.1]{Iva}, give
+\begin{equation}\label{sphere}
+ s_n(w)=P_n(\cos w,\cos w),\qquad
+ s_n(\pi-w)=P_n(\cos w,0)\qquad(n\ge3).
+\end{equation}
+Indeed, the bodies of width $w$ are precisely the sets maximal for the constraint $\ip xy\ge\cos w$ on pairs.
+Every admissible set lies in such a maximal set by taking unions of chains.
+A maximal set coincides with its cap intersection at height $\cos w$.
+It lies in an open hemisphere, and the intersection has interior by the strict margin in Lemma~\ref{lem:Laplace} applied to its closure.
+Every boundary point therefore has a partner at angular distance $w$, by compactness.
+Conversely, if a body of constant diameter $w$ admitted a new point, the shorter arc from it to an interior point would first enter the body at a boundary point whose inner product with every point of the body is strictly greater than $\cos w$.
+Indeed, a normalized strict convex combination with the interior point has this property since $\cos w\ge0$.
+This contradicts constant diameter.
+Extending the center set shrinks the cap intersection, proving the first identity.
+The polar of a body of width $w$ has width $\pi-w$ and taking the polar twice returns the body. Thus extending the centers to a body of width $w$ also proves the second identity.
+At $w=\pi/2$ the resulting cones are self-dual.
+Radchenko's theorem \cite{Rad} gives minimum angle $2^{-n}$, attained by an orthant.
+
+The $n$th root of the measure of a spherical cap of angular radius $w/2$ tends to $\sin(w/2)$ by integrating the angular density proportional to $\sin^{n-2}\theta$.
+Thus \eqref{transfer} gives the following relation between the two ranges of spherical widths.
+For $0<w<\pi/2$ and $c=\cos w$,
+\begin{equation}\label{small}
+ \lim_{n\to\infty}\frac{s_n(w)^{1/n}}{\sin(w/2)}
+ =\max_{1\le t\le1+c}
+  p(t)\sqrt{\frac{2(1+c-t)}{1-(1-c)t}} .
+\end{equation}
+The second identity of \eqref{sphere} identifies $p(t)$ here with the limit of $s_n(\pi-\arccos(1-1/t))^{1/n}$.
+
+\subsection{Euclidean intersections and parallel bodies}
+
+We recall the completion principle, as in \cite[Lemma~2]{Er2}.
+Every nonempty set of diameter at most $2$ in $\R^n$ lies in a maximal such set $K$, by taking unions of chains.
+Then
+\begin{equation}\label{complete}
+ K=K^2=\bigcap_{y\in K}(y+2B^n).
+\end{equation}
+In particular it is compact and convex.
+For any compact center set $A$ of diameter at most $2$, the center $b$ and radius $r$ of its smallest enclosing ball satisfy $r\le\sqrt2$.
+Indeed, $b$ belongs to the convex hull of the contact points, since strict separation and compactness would otherwise allow a small displacement decreasing the maximum distance.
+Two independent contact points with mean $b$ have expected squared distance $2r^2\le4$.
+Applied to $K$, \eqref{complete} gives $b+(2-\sqrt2)B^n\subset K$.
+
+To see that $K$ has width two, let $u$ be an outer unit normal at $x\in\partial K$.
+The set $S_x=\{(x-y)/2:y\in K,\ |x-y|=2\}$ is compact and nonempty.
+Its elements have inner product with $x-b$ bounded below by $2-\sqrt2$, by the inball.
+Their positive hull is therefore closed.
+If $u$ lay outside this cone, separation followed by adding a small multiple of $b-x$ to the separating vector would give $v$ with $\ip uv>0$ and $\ip zv<0$ for all $z\in S_x$.
+By compactness the latter inequalities persist with a uniform margin for $(x-y)/2$ whenever $|x-y|$ is sufficiently close to $2$.
+All other distances have uniform slack.
+Thus $x+\delta v\in K$ for small $\delta>0$, a contradiction.
+
+For $z\in S_x$ and $y\in K$, expanding $|x-2z-y|^2\le4$ gives $\ip{x-y}z\ge |x-y|^2/4$.
+The same inequality holds for $u$, a positive combination of such $z$ with coefficient sum at least $1$.
+Hence $x-2u\in K$ by \eqref{complete}, proving constant width.
+Conversely a body of width two has diameter two and opposite support points normal to $u,-u$ differ by $2u$.
+For $x$ outside such a body, a nearest point and its opposite in the projection direction give
+\[
+ \max_{y\in K}|x-y|=2+\dist(x,K).
+\]
+In particular \eqref{complete} holds for every body of width two.
+
+Completion can only shrink $A^R$, so in $D_n(R)$ we may restrict the centers to bodies $K$ of width two.
+We have
+\begin{equation}\label{parallel}
+ K^R=
+ \begin{cases}
+  \{x:x+(2-R)B^n\subset K\},&0<R\le2,\\
+  K+(R-2)B^n,&R\ge2 .
+ \end{cases}
+\end{equation}
+The first line follows by testing the smaller ball against every ball in \eqref{complete}.
+The second follows from the farthest-distance identity.
+In particular $D_n(2)=r_n$.
+
+\subsection{Comparison with a shrinking spherical cap}\label{sec:chart}
+
+The vertices of a centered regular $n$-simplex of edge two have squared norm $2n/(n+1)$.
+Averaging the squared distances to them shows that their ball intersection is contained in
+$\{x:|x|^2\le R^2-2n/(n+1)\}$.
+This proves $D_n(R)\to0$ for $R\le\sqrt2$, including equality.
+
+Fix $R>\sqrt2$.
+Use a small positive scale $s$ and put
+\[
+ c_s=1-2s^2,\qquad a_s=1-R^2s^2/2,\qquad
+ L_0=\max(2,R),\qquad M=(1-L_0^2s^2)^{-1/2}.
+\]
+For small enough $s$ we have $0<a_s<\sqrt{c_s}$.
+The two constraints concern chordal distances at most $2s$ between centers and at most $Rs$ from a point to each center.
+On $|z|\le L_0s$ the graph $\phi(z)=(z,\sqrt{1-|z|^2})\in\sph^n$ satisfies
+\[
+ |z-z'|\le|\phi(z)-\phi(z')|\le M|z-z'|,
+ \qquad 1\le J_\phi(z)=(1-|z|^2)^{-1/2}\le M .
+\]
+These follow by differentiation and projection.
+Write $S_n$ for the area of $\sph^n$ and put
+\[
+ \tau=R-\sqrt2,\qquad
+ \delta=\frac{R(1-1/M)}{\tau},\qquad
+ \eta=\frac{R(M-1)}{\tau}.
+\]
+Take $s$ so small that $\delta<1$.
+
+For the lower comparison rotate one center to $\phi(0)$.
+All centers then have the form $\phi(sy)$ with $y$ in some compact set $A\subset 2B^n$ of diameter at most $2$ containing zero.
+Let $b$ be its circumcenter.
+For $p\in A^R$ and $y\in A$,
+\[
+ |(1-\delta)p+\delta b-y|\le (1-\delta)R+\delta\sqrt2=R/M .
+\]
+Since $0\in A$, both $p$ and $b$ lie in $RB^n$.
+The cap intersection therefore contains the image under $\phi$ of $s((1-\delta)A^R+\delta b)$.
+Thus
+\begin{equation}\label{chartlow}
+ S_n P_{n+1}(c_s,a_s)\ge s^n(1-\delta)^n\kappa_n D_n(R)^n .
+\end{equation}
+
+Conversely translate any admissible $A$ to contain zero and take all centers $\phi(sy/M)$, $y\in A$.
+They have chordal diameter at most $2s$.
+Every point in the intersection has the form $\phi(z)$ with $|z|\le Rs$, because $\phi(0)$ is a center and the cap lies in the upper hemisphere.
+Projection gives $p=Mz/s\in A^{RM}$.
+For $y\in A$ we have
+\[
+ \left|\frac{p+\eta b}{1+\eta}-y\right|
+ \le\frac{RM+\eta\sqrt2}{1+\eta}=R .
+\]
+Hence $A^{RM}\subset b+(1+\eta)(A^R-b)$.
+Taking the infimum over $A$ yields
+\begin{equation}\label{charthigh}
+ S_n P_{n+1}(c_s,a_s)\le
+ M(s/M)^n(1+\eta)^n\kappa_n D_n(R)^n .
+\end{equation}
+
+At fixed $s$, $(\kappa_n/S_n)^{1/n}\to1$ by Stirling's formula, and
+$P_{n+1}(c_s,a_s)^{1/n}\to P(c_s,a_s)$.
+Thus
+\[
+ \frac{M}{1+\eta}\frac{P(c_s,a_s)}s
+ \le \liminf_n D_n(R)\le\limsup_n D_n(R)
+ \le\frac{1}{1-\delta}\frac{P(c_s,a_s)}s .
+\]
+By \eqref{transfer}, writing $x_+=\max(x,0)$,
+\[
+ \frac{P(c_s,a_s)}s=
+ \max_{1\le t\le R^2/2}
+ p(t)\sqrt{\frac{(R^2-2t-R^4s^2/4)_+}{1-2s^2t}} .
+\]
+The functions under this maximum converge uniformly as $s\downarrow0$.
+Since $M\to1$ and $\delta,\eta\to0$, we obtain \eqref{profile} and \eqref{Euclid}.
+
+For \eqref{inverse}, \eqref{profile} bounds the infimum from below by $p(t)$.
+Given $t>1$, take a supporting slope $g$ of the concave function $\log p$ at $t$.
+It is positive because $p(t)<1$ and $p(u)\to1$.
+Take $R^2=2t+1/g$.
+The function $u\mapsto\tfrac12\log(R^2-2u)$ has derivative $-g$ at $t$.
+The two supporting lines add to a constant, so $t$ is a maximizer in \eqref{profile}.
+This proves equality.
+At $t=1$ the infimum is at most its value at any larger parameter, by domain inclusion and the larger denominator.
+Right continuity of $p$ finishes the proof of Theorem~\ref{thm:main}.
+In particular
+\[
+ \lim_{R\downarrow\sqrt2}\frac{D(R)}{\sqrt{R^2-2}}=\frac12
+\]
+by squeezing between $p(1)$ and $p(R^2/2)$ and using \cite{Rad}.
+
+\section{Finite-dimensional bounds for Euclidean intersections}\label{sec:finite}
+
+We refine the supporting-line estimate of \cite[Lemma~2]{Eri} and \cite[Lemma~3]{Er2}.
+A supporting line in the radius, followed by a Gaussian integral in its square, leaves a quadratic term.
+The following comparison quantifies its effect.
+
+\begin{lemma}\label{lem:gamma}
+For $n\ge1$ and $0\le u\le1$, set
+\[
+ C_n(u)=n\int_0^\infty v^{n-1}
+ \exp\left(n(1-v)-\tfrac{nu}{2}(v-1)^2\right)\,dv .
+\]
+Then $\sqrt{1+u}\,C_n(u)$ is nondecreasing, and
+\begin{equation}\label{gamma}
+ C_n(u)\le \sqrt{\frac{2}{1+u}}\,C_n(1),
+ \qquad C_n(1)=\Gamma(1+n/2)(2e/n)^{n/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $w(v)$ be the normalized density proportional to the integrand and let $V$ have this density.
+Direct differentiation gives
+\[
+ (v w(v))'=-n(v-1)(1+uv)w(v).
+\]
+Integrating shows $(1+u)\E(V-1)=-u\E(V-1)^2$, hence $\E V\le1$.
+Multiplying the identity by $(v-1)/(1+uv)$ and integrating by parts gives
+\[
+ n\E(V-1)^2=(1+u)\E\frac{V}{(1+uV)^2}.
+\]
+Both boundary terms vanish since $vw(v)=O(v^n)$ at zero and the tail decays exponentially.
+For $f(v)=v/(1+uv)^2$ the tangent at $1$ is a global upper bound on the positive half-line.
+Indeed
+\[
+ f'(v)=\frac{1-uv}{(1+uv)^3},\qquad
+ f''(v)=\frac{2u(uv-2)}{(1+uv)^4}.
+\]
+For $u>0$ the function is concave up to $1/u\ge1$ and decreases afterwards, while $f'(1)\ge0$.
+At $u=0$ the function is linear.
+Consequently $\E f(V)\le f(1)$ and $n\E(V-1)^2\le1/(1+u)$.
+Since $(\log C_n)'(u)=-n\E(V-1)^2/2$, this is the asserted monotonicity.
+Differentiation follows from exponential domination, and $u=1$ gives the stated gamma integral.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{DFinite}]
+Let $A$ be compact of diameter at most $2$, with circumradius $r\le\sqrt2<R$, and write $F_A(x)=\max_{y\in A}|x-y|$ in this section.
+For $1\le t<R^2/2$ choose $U$ from Lemma~\ref{lem:extension} with $W\le1$ on $A$.
+Then $V_t(x)\ge F_A(x)^2/2-t$.
+For any $\lambda>0$, dilating $U$ by $2\lambda$ as in Section~\ref{sec:dual} gives
+\begin{align}
+ I_\lambda&=\int_{\R^n}e^{\lambda(R^2-F_A(x)^2)}\,dx\notag\\
+ &\ge e^{\lambda(R^2-2t)}(\pi/\lambda)^{n/2}p(t)^n\notag\\
+ &\ge (2\pi e/n)^{n/2}\big(\sqrt{R^2-2t}\,p(t)\big)^n .\label{lowerI}
+\end{align}
+The second inequality minimizes in $\lambda$ at $n/(2(R^2-2t))$.
+Maximizing in $t$ gives $I_\lambda\ge\kappa_n C_n(1)D(R)^n$.
+
+For the reverse estimate, Brunn--Minkowski makes
+$g(s)=(|A^s|/|A^R|)^{1/n}$ concave for $s>r$.
+Indeed a convex combination of two intersections lies in the intersection at the corresponding interpolated radius.
+Choose a supporting line $1+\sigma(s-R)$ at $R$.
+Nonnegativity as $s\downarrow r$ gives $\sigma\le1/(R-r)$.
+As $s\to\infty$, $A^s$ contains a ball of radius $s-r$ and $A^R$ is contained in a ball of radius $R$.
+This gives $\sigma\ge1/R$.
+Thus
+\[
+ |A^s|\le |A^R|\,(1+\sigma(s-R))_+^n\quad(s\ge0),
+ \qquad 1-\sqrt2/R\le u:=1/(R\sigma)\le1 .
+\]
+The minimum sublevel at $r$ has volume zero by uniqueness of the circumcenter, which follows from the parallelogram identity.
+
+Take $\lambda=n\sigma/(2R)$.
+Layer integration, followed by integration by parts against the majorant and substitution $v=1+\sigma(s-R)$, yields
+\begin{align*}
+ I_\lambda
+ &=\int_0^\infty 2\lambda s e^{\lambda(R^2-s^2)}|A^s|\,ds\\
+ &\le |A^R|\,n\int_0^\infty
+       v^{n-1}e^{n(1-v)-nu(v-1)^2/2}\,dv
+ =|A^R| C_n(u).
+\end{align*}
+The majorant vanishes at $s=0$ since $\sigma R\ge1$.
+Combining \eqref{gamma} and \eqref{lowerI} gives
+\[
+ \frac{|A^R|}{\kappa_n}\ge\sqrt{\frac{1+u}{2}}\,D(R)^n
+ \ge\sqrt{1-\frac{1}{\sqrt2 R}}\,D(R)^n .
+\]
+Taking the infimum proves \eqref{DFinite}.
+For later use, keep the middle expression in \eqref{lowerI} at a maximizer $t_*$ in \eqref{profile}.
+Put $v=1-2t_*/R^2>0$ and $\psi(y)=y-1-\log y$ for $y>0$.
+At our chosen $\lambda=n/(2uR^2)$ the ratio of the middle expression to its minimum in $\lambda$ is $\exp(n\psi(v/u)/2)$.
+Consequently
+\begin{equation}\label{eq:retain}
+ \frac{|A^R|}{\kappa_n D(R)^n}\ge
+ \frac{C_n(1)}{C_n(u)}\exp\left(\frac n2\psi(v/u)\right).
+\end{equation}
+\end{proof}
+
+\subsection{The comparison at radius two}
+
+For $R=2$ we shall show in Section~\ref{sec:location} that a maximizer can be taken with $t_*\le16831/13662$.
+Thus $v\ge10493/27324$ in \eqref{eq:retain}.
+This information improves the estimate when the tangent slope is large.
+The following lemma makes the gain uniform in $n$.
+
+\begin{lemma}\label{lem:retain}
+Let $n\ge2$, $1-1/\sqrt2\le u\le1$, $0<\eta\le2/5$ and $v\ge\eta$.
+Then
+\[
+ \frac{C_n(1)}{C_n(u)}\exp\left(\frac n2\psi(v/u)\right)
+ \ge\sqrt{\frac{1+\eta}{2}} .
+\]
+\end{lemma}
+
+\begin{proof}
+For $u\ge\eta$ the claim follows from \eqref{gamma} and $\psi\ge0$.
+Suppose $u<\eta$ and write $G(u)=\log(\sqrt{1+u}\,C_n(u))$.
+Use $w,V$ from Lemma~\ref{lem:gamma} and write $T=V-1$.
+We first strengthen the monotonicity of $G$.
+Integrating $(vw(v))'$ against $(v-1)^2$ gives
+\[
+ n(1+u)\E T^3+nu\E T^4=2\E(VT)=\frac{2}{1+u}\E T^2 .
+\]
+The gap between $f(v)=v/(1+uv)^2$ and its supporting line is
+\[
+ f(1)+f'(1)(v-1)-f(v)
+ =\frac{u(v-1)^2(2+u(1-u)v)}{(1+u)^3(1+uv)^2} .
+\]
+Since $\E T\le0$ and $f'(1)\ge0$, the identity $n\E T^2=(1+u)\E f(V)$ yields
+\begin{align*}
+ 2G'(u)&=\frac1{1+u}-n\E T^2
+ \ge\frac{2u}{(1+u)^2}\E\frac{T^2}{(1+uV)^2}\\
+ &\ge\frac{2u\,\E T^2}{(1+u)^2(1+u+2u/(n(1+u)^2))^2}
+ \ge\alpha\,\E T^2,\qquad \alpha=\frac{3u}{2(1+u)^4}.
+\end{align*}
+Indeed under the probability measure weighted by $T^2/\E T^2$ the mean of $V$ is at most $1+2/(n(1+u)^2)$ by the third moment estimate.
+Apply Jensen's inequality to $(1+uV)^{-2}$.
+For the last step use $2u/(n(1+u)^3)\le4/27$ and $2/(1+4/27)^2>3/2$.
+
+These derivative estimates hold throughout $[0,1]$.
+As $\alpha\le81/512<1/6$ and $n\ge2$, eliminating $\E T^2$ gives
+\[
+ G'(u)\ge\frac{\alpha}{2(n+\alpha)(1+u)}
+ \ge\frac{9u}{13n(1+u)^5}.
+\]
+Consequently
+\[
+ n\big(G(1)-G(u)\big)\ge\frac9{13}\int_u^1\frac{z}{(1+z)^5}\,dz.
+\]
+For $y\ge1$, differentiation gives $\psi(y)\ge(1-1/y)^2/2$.
+Since $v\ge\eta>u$,
+\begin{align*}
+ \tfrac12\log\frac{1+u}{1+\eta}+\tfrac n2\psi(v/u)
+ &\ge-\frac{\eta-u}{2(1+u)}+\frac{n(\eta-u)^2}{4\eta^2}\\
+ &\ge-\frac{\eta^2}{4n(1+u)^2}.
+\end{align*}
+It remains to compare the integral with the loss in the last line.
+For $1/4\le u\le2/5$ the function
+\[
+ B(u)=\frac9{13}\int_u^1\frac{z}{(1+z)^5}\,dz
+       -\frac{1}{25(1+u)^2}
+\]
+is decreasing, since $u/(1+u)^2\ge4/25$ there.
+Using the antiderivative $1/(4(1+z)^4)-1/(3(1+z)^3)$ for the integrand gives
+$B(2/5)=1217/1997632>0$.
+As $1/4<u<\eta\le2/5$, the gain $G(1)-G(u)$ exceeds the loss.
+Adding the estimates proves the claim.
+\end{proof}
+
+\section{Intrinsic volumes of proportional degree}\label{sec:intrinsic}
+
+The outer parallel bodies in \eqref{parallel} encode all intrinsic volumes.
+Let $V_j(K)$ be the $j$th intrinsic volume and put $a_j(K)=V_j(K)/V_j(B^n)$.
+Define
+\[
+ d_{n,j}=\inf_{K} a_j(K)^{1/j},\qquad 1\le j\le n,
+\]
+where $K$ ranges over bodies of constant width two in $\R^n$.
+In particular $d_{n,n}=r_n$.
+
+\begin{theorem}\label{thm:intrinsic}
+For every sequence $1\le j_n\le n$ with $j_n/n\to\theta\in[0,1]$, the numbers $d_{n,j_n}$ converge to a limit $d(\theta)$.
+The endpoints are $d(0)=1$, $d(1)=r_\infty$.
+For $0<\theta<1$,
+\begin{equation}\label{intrinsic}
+ d(\theta)^\theta
+ =\theta^\theta(1-\theta)^{1-\theta}
+  \inf_{\rho>0}\frac{D(2+\rho)}{\rho^{1-\theta}} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Steiner's formula and the Alexandrov--Fenchel inequalities \cite{Schneider} give
+\[
+ Q_K(\rho):=\frac{|K+\rho B^n|}{\kappa_n}
+ =\sum_{i=0}^n\binom ni a_i(K)\rho^{n-i},
+ \qquad a_i(K)^2\ge a_{i-1}(K)a_{i+1}(K).
+\]
+Indeed $a_i$ equals the mixed volume with $i$ copies of $K$ and $n-i$ copies of $B^n$, divided by $\kappa_n$.
+We have $a_0=a_1=1$ since the normalized mean width equals one.
+Log-concavity makes $a_j^{1/j}$ nonincreasing in $j$.
+
+For $0<j<n$ put $b_i=\binom ni a_i(K)$.
+The ratios $b_i/b_{i-1}$ are nonincreasing.
+Choosing $\rho$ between $b_{j+1}/b_j$ and $b_j/b_{j-1}$ makes the $j$th summand largest.
+Hence
+\[
+ b_j\le\inf_{\rho>0}\frac{Q_K(\rho)}{\rho^{n-j}}\le(n+1)b_j.
+\]
+Taking infima over $K$, interchanging the two infima and using \eqref{parallel} gives
+\begin{equation}\label{coef}
+ \binom nj^{1/n} d_{n,j}^{\,j/n}
+ \le\inf_{\rho>0}\frac{D_n(2+\rho)}{\rho^{1-j/n}}
+ \le (n+1)^{1/n}\binom nj^{1/n}d_{n,j}^{\,j/n}.
+\end{equation}
+For $\rho\ge0$ the functions $D_n(2+\rho)$ are concave, being infima of concave parallel-volume radii, and
+\[
+ \rho+2-\sqrt2\le D_n(2+\rho)\le\rho+1
+\]
+by the inball and the test body $B^n$.
+For $j/n$ in a compact subinterval of $(0,1)$ these bounds confine the infima in \eqref{coef} to a fixed compact subinterval of $(0,\infty)$.
+There the convergence to $D(2+\rho)$ is uniform by concavity and the displayed bounds, which bound all secant slopes on a slightly smaller interval.
+Stirling's formula now gives \eqref{intrinsic}.
+
+Monotonicity in $j$ gives $r_\infty\le d(\theta)\le1$ and makes $d$ nonincreasing in the interior.
+At $\theta\uparrow1$ use any fixed $\rho>0$ in \eqref{intrinsic}, then let $\rho\downarrow0$.
+Continuity of $D$ from \eqref{profile} gives $d(1-)=r_\infty$.
+
+At the other endpoint we need the constant term in the large-radius estimate.
+The bounds of Theorem~\ref{thm:bounds} give $p(t)=1-1/(4t)+O(t^{-2})$ as $t\to\infty$.
+Taking $t=R/2$ in \eqref{profile} yields $D(R)\ge R-1-O(R^{-1})$.
+For any $0<\delta<1$, therefore, $D(2+\rho)\ge\rho+1-\delta$ for all sufficiently large $\rho$.
+As $\theta\downarrow0$ the minimizing radii in \eqref{intrinsic} tend to infinity.
+Indeed, on each bounded range the quotient stays uniformly above one by the inball estimate, whereas testing $\rho=(1-\theta)/\theta$ gives a value tending to one.
+Thus for small $\theta$ we may bound the infimum from below by
+\[
+ \inf_{\rho>0}\frac{\rho+1-\delta}{\rho^{1-\theta}}
+ =\frac{(1-\delta)^\theta}{\theta^\theta(1-\theta)^{1-\theta}} .
+\]
+It follows that $d(0+)=1$.
+For sequences approaching either endpoint, compare $d_{n,j_n}$ with $d_{n,1}$ or $d_{n,n}$ and a fixed interior proportion, using monotonicity.
+\end{proof}
+
+\section{A Gaussian inequality for Hessians and conic variances}\label{sec:tensor}
+
+For a standard Gaussian vector $g$ in $\R^k$, the best affine approximation to a bounded scalar function of $g$ can be estimated by projecting onto the constants and the coordinates.
+Applying this separately to the entries of a Hessian loses a constraint.
+The first Gaussian coefficients of a Hessian are symmetric in three indices.
+The next two orders have the same symmetry in four and five indices.
+We use all three symmetries to quantify the loss in the projection.
+
+Throughout this section, $\|\cdot\|_2$ denotes the square root of the expected squared Frobenius norm for a random matrix.
+For a deterministic tensor we use its Euclidean norm, summing over all ordered indices.
+Let $\mathsf P_j$ be projection onto Hermite degree $j$ for the standard Gaussian measure, acting entrywise.
+We write $:g_i g_j:=g_i g_j-\delta_{ij}$ and
+$ :g_i g_j g_l:=g_i g_j g_l-g_i\delta_{jl}-g_j\delta_{il}-g_l\delta_{ij}$.
+In general the Hermite monomials $:g_{i_1}\cdots g_{i_j}:$ are obtained by taking the indicated derivatives of $\exp(\ip{t}{g}-|t|^2/2)$ at $t=0$.
+Thus the squared $L^2$ norm of a contraction with a symmetric coefficient tensor in $j$ Gaussian slots is $j!$ times the squared tensor norm. This follows by taking expectations of the product of two generating functions, which gives $\exp(\ip{t}{t'})$.
+
+\begin{theorem}\label{thm:hess}
+Let $H:\R^k\to\R$ be $C^1$ with $1$-Lipschitz gradient. Put
+\[
+ B=\nabla^2H(g),\qquad C_0=\E B,\qquad A_i=\E[g_i B],\qquad S=\sum_i A_i^2 .
+\]
+Then
+\begin{equation}\label{eq:gapprojection}
+ k-\tr(C_0^2+S)\ \ge\ \tfrac14\tr S^2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $Y=\sum_i g_i A_i$, $L=C_0+Y$ and $e=k-\tr(C_0^2+S)$.
+Almost everywhere $B$ is symmetric with $B^2\le I$.
+Projection on affine functions, applied to $Bv$ for each vector $v$, gives
+$C_0^2+S\le \E B^2\le I$. In particular $\|L-B\|_2^2\le e$.
+For each $j$, the coefficients of $\mathsf P_j B$ are symmetric in all $j+2$ indices, including the two matrix indices.
+Indeed, Gaussian integration by parts identifies
+$\E[B_{ab}:g_{i_1}\cdots g_{i_j}:]$ with the pairing of the distributional derivative
+$\partial_{a b i_1\cdots i_j}H$ against the Gaussian density. The pairing is valid since $H$ has at most quadratic growth.
+
+Let $T_{abi}=(A_i)_{ab}$.
+Define three tensors by pairing the four indices in the three possible ways:
+\[
+ U_{abij}=\sum_h T_{abh}T_{ijh},\quad
+ V_{abij}=\sum_h T_{aih}T_{bjh},\quad
+ W_{abij}=\sum_h T_{ajh}T_{bih}.
+\]
+Their squared norms all equal $a=\tr S^2$, since $S_{ij}=\sum_{b,h}T_{ibh}T_{jbh}$.
+All three pairwise inner products are equal, say to $b$, by permutation of indices.
+For a tensor $N$ symmetric in its last two indices let $[N]_{ab}=\sum_{ij}N_{abij}:g_i g_j:$.
+Set
+\[
+ R=[V+W-U],\qquad R_0=[(U+V+W)/3].
+\]
+Both matrices are symmetric. The choice of $R$ removes $b$ in the first identity below:
+\begin{equation}\label{eq:fourpair}
+ \E\tr(R L^2)=2a,\qquad
+ \|R\|_2^2=6a-4b,\qquad
+ 3\|R_0\|_2^2=2a+4b .
+\end{equation}
+In fact $\mathsf P_2 L^2=[(V+W)/2]$, and the factor $2$ in the inner products of brackets is the Hermite factorial.
+
+Use the matrix $L^2-I$ to test $R$. For an arbitrary realization set
+\[
+ \widetilde B=\begin{pmatrix}B\\(I-B^2)^{1/2}\end{pmatrix},
+ \qquad \widetilde L=\begin{pmatrix}L\\0\end{pmatrix}.
+\]
+Then $\widetilde B^{\mathsf T}\widetilde B=I$ and
+$\|\widetilde L-\widetilde B\|_2^2=e$, since $\E\tr(LB)=\|L\|_2^2$.
+With the expected Frobenius inner product, expansion gives
+\begin{equation}\label{eq:testL}
+ 2a=\langle L-B,LR\rangle_2+
+ \langle\widetilde L-\widetilde B,\widetilde B R\rangle_2 .
+\end{equation}
+Here $\E R=0$ and $\tr(RBL)=\tr(RLB)$.
+The second term is at most $\sqrt e\,\|R\|_2$.
+
+In the first term one can replace $R$ by $R_0$.
+Only degrees two and three of $LR$ contribute since $L-B$ is orthogonal to affine functions.
+For $C_0 R$ the contraction against degree two symmetrizes the indices $b,i,j$ of the tensor $R_{hb}$ with $h$ held fixed. For the degree-three part of $YR$ the cubic Hermite monomial introduces one further Gaussian index, and the contraction again symmetrizes $b,i,j$.
+In both cases this averaging sends $V+W-U$ to $(U+V+W)/3$.
+More explicitly, the two coefficient sums use
+\[
+ \sum_{a,b,h,i,j}(C_0)_{ah}N_{hbij}\,\E[(L-B)_{ab}:g_i g_j:]
+\quad\text{and}\quad
+ \sum_{a,b,h,i,j,l}T_{ahl}N_{hbij}\,\E[(L-B)_{ab}:g_l g_i g_j:]
+\]
+with $N=V+W-U$. The linear terms of $g_l:g_i g_j:$ disappear by orthogonality.
+
+Writing $N_0=(U+V+W)/3$, the cubic coefficient of $YR_0$ is the symmetrization in $l,i,j$ of $\sum_h T_{ahl}(N_0)_{hbij}$.
+Symmetrization decreases the Euclidean norm. The ratio of the Hermite factorials $3!/2!$ gives
+\[
+ \|\mathsf P_3(YR_0)\|_2^2
+ \le 3\sum_l\|A_lR_0\|_2^2 .
+\]
+Thus
+\[
+ \|\mathsf P_{\ge2}(LR_0)\|_2^2
+ \le\E\tr(R_0(C_0^2+3S)R_0)\le3\|R_0\|_2^2 .
+\]
+Combining \eqref{eq:testL} and \eqref{eq:fourpair}, we find
+\[
+ 2a\le\sqrt e\,(\|R\|_2+\sqrt3\,\|R_0\|_2)
+ \le\sqrt{2e(6a-4b+2a+4b)}=4\sqrt{ae}.
+\]
+This gives \eqref{eq:gapprojection}, including the case $a=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:column}
+Under the hypotheses of Theorem~\ref{thm:hess}, if $C_0=0$ then
+\begin{equation}\label{eq:fourfifths}
+ \tr S\le \tfrac45 k .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Diagonalize $S$ by an orthogonal change of all coordinates and let $s_i\in[0,1]$ be its eigenvalues.
+We sharpen the estimate of the second term of \eqref{eq:testL} by keeping the projection onto each column.
+Indeed, in the Hilbert space of square integrable vectors put
+\[
+ u_b=\widetilde L e_b,\qquad v_b=\widetilde B e_b,\qquad w_b=\widetilde B R e_b .
+\]
+Then $\|v_b\|_2=1$, $\langle v_b,w_b\rangle_2=\E R_{bb}=0$, and
+$\langle u_b,v_b\rangle_2=\|u_b\|_2^2=s_b$. Therefore
+\[
+ \langle u_b-v_b,w_b\rangle_2=\langle u_b-s_b v_b,w_b\rangle_2
+ \le \sqrt{s_b(1-s_b)}\,\|R e_b\|_2 .
+\]
+In the first term of \eqref{eq:testL}, first replace $R$ by $R_0$ in the whole sum as before. Then use $\|(L-B)e_b\|_2^2\le 1-s_b$ and
+$\|\mathsf P_3(LR_0)e_b\|_2^2\le 3\sum_h s_h\E(R_0)_{hb}^2$.
+Set $g_b=1-s_b/4$. Cauchy--Schwarz on the two sums of columns gives
+\begin{align}
+ (2\tr S^2)^2&\le 2\sum_b\frac{1-s_b}{g_b}\cdot D,\label{eq:column}\\
+ D&=\sum_{h,b}g_b\left(s_b\E R_{hb}^2+3s_h\E(R_0)_{hb}^2\right).\notag
+\end{align}
+
+The weights introduce an error since $s_h$ can differ from $s_b$.
+To control it put
+\[
+ m_{bh}=\sum_i T_{bhi}^2,\quad p_b=\sum_h m_{bh}s_h,\quad
+ \delta=\tfrac12\sum_{b,h}m_{bh}(s_b-s_h)^2=\tr S^3-\sum_b s_b p_b.
+\]
+Here $m$ is symmetric and its row sums are $s_b$.
+For each fixed $b$, the three tensors $U,V,W$ have equal squared norms on the remaining indices, namely $p_b$, by diagonality of $S$. Their pairwise inner products over these indices are again equal.
+Consequently $\sum_h(\E R_{hb}^2+3\E(R_0)_{hb}^2)=8p_b$.
+Using symmetry in $b,h$ in the correction term gives
+\[
+ D=8\sum_b g_b s_b p_b+\tfrac38\sum_{h,b}(s_b-s_h)^2\E(R_0)_{hb}^2 .
+\]
+For the last sum, $\E(R_0)_{hb}^2\le \tfrac23\sum_{ij}(U_{hbij}^2+V_{hbij}^2+W_{hbij}^2)$.
+The sum over $i,j$ for $U$ is $\sum_d T_{hbd}^2s_d\le m_{hb}$.
+For $V$, put
+$M_b=(\sum_i T_{bid}T_{bie})_{d,e}$. Then
+$\sum_{ij}V_{hbij}^2=\tr(M_hM_b)$ and $\sum_b M_b=S$.
+Since the matrices $M_b$ are positive semidefinite, one has
+\begin{align*}
+ \sum_{b,h}(s_b-s_h)^2\tr(M_b M_h)
+ &=2\tr\left(S\sum_b s_b^2 M_b-\left(\sum_b s_b M_b\right)^2\right)\\
+ &\le 2\sum_{d,b}s_d(s_b-s_d)^2 m_{bd}\le4\delta .
+\end{align*}
+Indeed, discarding the off-diagonal squares in the subtracted trace leaves a weighted variance at each $d$, bounded above by using $s_d$ as its center.
+The same estimate applies to $W$. The correction in $D$ is thus at most $5\delta/2$.
+On the other hand
+\[
+ \tr S^4-\sum_b s_b^2 p_b
+ =\tfrac12\sum_{b,h}m_{bh}(s_b-s_h)^2(s_b+s_h)\le2\delta .
+\]
+It follows that $D\le 8\sum_b s_b^3 g_b-3\delta/2\le8\sum_b s_b^3g_b$.
+
+From \eqref{eq:column} and the arithmetic-geometric mean inequality with $r=32/25$,
+\[
+ \sum_b s_b^2\le 2\sqrt{\sum_b(1-s_b)/g_b\cdot\sum_b s_b^3g_b}
+ \le\sum_b\left(r\frac{1-s_b}{g_b}+\frac{s_b^3g_b}{r}\right).
+\]
+For $0\le z\le1$, $g=1-z/4$, direct expansion gives
+\begin{align*}
+ &g\left(z^2-r\frac{1-z}{g}-\frac{z^3g}{r}-2(z-4/5)\right)\\
+ &\hspace{25mm}=(z-4/5)^2\left(\frac{1-z}2+\frac{5z^2}{16}-\frac{25z^3}{512}\right)\ge0.
+\end{align*}
+Summing this estimate after division by $g$ yields \eqref{eq:fourfifths}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:variance}]
+Write $H(x)=|\Pi_C x|^2-q(x)$, $q(x)=|x|^2/2$.
+By the projection identity $\nabla H(x)=2\Pi_C x-x$, this gradient is $1$-Lipschitz and has norm $|x|$.
+Indeed firm nonexpansiveness gives the Lipschitz estimate after squaring, and Moreau decomposition gives the norm.
+By the master Steiner formula \cite[Corollary~3.2]{MT}, conditionally on the mixing variable $J$, the law of $H(g)$ is that of half the difference of independent chi-square variables with $J$ and $k-J$ degrees of freedom.
+The conditional variance is $k/2$ and the conditional mean is $J-k/2$. Consequently
+\[
+ \operatorname{Var}H(g)=k/2+\operatorname{Var}J,\qquad
+ \E|\nabla H(g)|^2=k .
+\]
+Put $d_m=\|\mathsf P_m B\|_2^2$ for $B=\nabla^2H(g)$.
+Differentiation lowers Hermite degree by one, so
+$d_m=(m+2)(m+1)\|\mathsf P_{m+2}H\|_2^2$.
+These identities also hold for the weak derivatives here by Gaussian integration by parts and Parseval.
+Subtracting the variance of $H$ from the gradient energy therefore gives
+\begin{equation}\label{eq:varseries}
+ \operatorname{Var}J=\tfrac{k}{2}-\sum_{m\ge0}\frac{d_m}{m+2}.
+\end{equation}
+Now $C_0=2A_C-I$, so $d_0=k-4a$, $\sum_{m\ge1}d_m\le4a$ and $d_1=\tr S$.
+Theorem~\ref{thm:hess} and Cauchy--Schwarz imply
+\[
+ 4a-d_1\ge d_1^2/(4k),\qquad
+ d_1\le 2k(\sqrt{1+4a/k}-1).
+\]
+Using $m+2\ge4$ for $m\ge2$ in \eqref{eq:varseries} gives
+$\operatorname{Var}J\ge 2a-d_1/3-(4a-d_1)/4=a-d_1/12$, as claimed.
+If $C=C^+$, Moreau decomposition makes $H$ odd. The Hessian is odd as well, so $d_0=d_2=0$ and $4a=k$.
+Proposition~\ref{prop:column} now gives $d_1\le 4k/5$, so
+\[
+ \operatorname{Var}J\ge k/2-d_1/3-(k-d_1)/5
+ \ge \frac{29}{150}\,k .
+\]
+\end{proof}
+
+For use with Gaussian smoothing, we give a version in which the coordinates have different variances.
+\begin{corollary}\label{cor:hess}
+Let $G$ be centered Gaussian with independent coordinates of variances $Q_i>0$, set $Q_-=\min Q_i$, $Q_+=\max Q_i$, and let $B=\nabla^2H(z+G)$ with $H$ as in Theorem~\ref{thm:hess} and $z$ fixed.
+Write $C_0=\E B$, $c=\tr(C_0^2)/k$, and let $d$ be the squared norm per dimension of the linear projection, i.e.,
+$d=k^{-1}\sum_i\|\E[G_iB]\|_F^2/Q_i$.
+Then
+\begin{equation}\label{eq:anisodefect}
+ 1-c-d\ge(3-2\sqrt2)(Q_-/Q_+)^2(1-c)^2 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+We may assume smoothness by convolution and bounded convergence for the Hessians at Lebesgue points.
+Write $G=\sqrt{Q_-}\,g+G'$ with $g$ standard Gaussian independent of $G'$.
+Conditionally on $G'$, apply Theorem~\ref{thm:hess} to the potential $y\mapsto H(z+G'+\sqrt{Q_-}y)/Q_-$.
+The quantity on the left of \eqref{eq:gapprojection} is $k-\E\tr B^2$ plus the mean squared error of the best affine approximation, using conditional expectations throughout.
+Allowing the affine coefficients in $g$ to depend on $G'$ can only decrease the approximation error, since every affine function of $G$ is then admissible.
+The conditional sum of squares matrix $S'$ satisfies
+\[
+ \E\tr S'=Q_-\sum_i\E\|\E[\partial_i B\mid G']\|_F^2
+ \ge Q_-\sum_i\|\E\partial_i B\|_F^2\ge k(Q_-/Q_+)d,
+\]
+where the derivatives refer to the argument of the Hessian and we used Gaussian integration by parts.
+Consequently $1-c-d\ge(Q_-/Q_+)^2d^2/4$.
+For $\lambda=Q_-/Q_+$ and $b=1-c$, this gives
+\[
+ b-d\ \ge\ \frac{\lambda^2 b^2}{(1+\sqrt{1+\lambda^2 b})^2}
+ \ \ge\ (3-2\sqrt2)\lambda^2 b^2 .\qedhere
+\]
+\end{proof}
+
+\section{Lower bounds from Gaussian interpolation}\label{sec:rotation}
+
+\subsection{Homogeneous potentials and approximation}
+
+For an odd $C^1$ function $H$ on $\R^k$ with $1$-Lipschitz gradient, let
+\[
+ J_H(s)=(2\pi)^{-k/2}\int_{\R^k}\exp\big(-(q+sH)^*(x)\big)\,dx,
+ \qquad f_H(s)=k^{-1}\log J_H(s),\qquad 0\le s<1.
+\]
+For $t>1$ put $s=1/(2t-1)$, $A=1-1/(2t)=1/(1+s)$.
+By Theorem~\ref{thm:cone} and $p=b$,
+\begin{equation}\label{eq:oddcone}
+ \frac{p(t)}{\sqrt A}
+ =\inf_{k,H}J_H(s)^{1/k}
+ =\inf_{k,C=C^+}J_{H_C}(s)^{1/k},\qquad
+ H_C=2q(\Pi_C\,\cdot)-q .
+\end{equation}
+Indeed the correspondence $H=2U-q$, $U\in\U_k$, gives exactly our class of odd functions.
+This follows by applying the Hessian bounds $0\le\nabla^2U\le I$ and $-I\le\nabla^2 H\le I$ in the sense of distributions, or by symmetric convolution.
+The function $g$ in Theorem~\ref{thm:cone} is $A(q+sH)$.
+It equals $(q+s\widetilde H)(\sqrt A\,\cdot)$, where $\widetilde H(z)=A H(z/\sqrt A)$.
+This change is bijective on the class, fixes every $H_C$ by homogeneity, and gives $\mathcal I(g)=A^{k/2}J_{\widetilde H}(s)$ by conjugation.
+For the half-line, $v_0=v_1=1/2$, proving the upper bound in \eqref{bounds} directly from \eqref{maincone}.
+
+Subtracting the linear part of $H$ at zero translates the integrand in $J_H$.
+Take $\nabla H(0)=0$ henceforth.
+Fix $0<s<1$ and set
+\[
+ V=(q+sH)^*,\quad X\ \text{of density proportional to }e^{-V},
+ \quad Z=\nabla V(X),\quad M=\E|Z|^2/k .
+\]
+Strong convexity gives $X=Z+s\nabla H(Z)$ and
+\[
+ |Z|\le |X|/(1-s),\qquad |H(z)|\le q(z),\qquad V(x)\ge q(x)/(1+s).
+\]
+Differentiating at the unique optimizer, with these bounds for domination, gives
+\begin{equation}\label{eq:score}
+ f'_H(s)=\E H(Z)/k,\qquad
+ b_s=-\frac{2(1-s^2)}s f'_H(s).
+\end{equation}
+For the cone potentials $H_C$, Euler's identity and integration by parts give $2\E V(X)=\E\ip XZ=k$.
+Since $V(X)=\ip XZ-q(Z)-sH(Z)$, it follows that
+\begin{equation}\label{eq:hom}
+ M=1+\frac{s^2 b_s}{1-s^2}\qquad(H=H_C).
+\end{equation}
+
+We derive estimates for $\E H(Z)$ in terms of $M$ for smooth inputs and use \eqref{eq:hom} only after taking limits.
+For smooth $H$ put
+\[
+ D=\nabla^2 V(X)=(I+s\nabla^2H(Z))^{-1},\qquad
+ lI\le D\le uI,\qquad l=\frac1{1+s},\quad u=\frac1{1-s}.
+\]
+Integration by parts gives $\E\tr D=kM$.
+For a general input, convolve $H$ with smooth compactly supported even approximate identities and subtract the resulting linear parts at zero.
+The approximants are odd, with the same gradient bound and bounded derivatives of every order at least two, for each fixed smoothing scale.
+They and their gradients converge locally uniformly.
+So do the conjugates of $q+sH$ and their gradients for the corresponding approximants, by uniform strong convexity and the optimizer bound above.
+Gaussian domination gives convergence of $J_H(s)$, $M$ and $\E H(Z)$.
+This procedure requires no convergence of pointwise Hessians.
+
+\subsection{Rotation of two scores}
+
+\begin{proposition}\label{prop:odd}
+For every odd $C^1$ function $H$ on $\R^k$ with $1$-Lipschitz gradient, we have
+\begin{equation}\label{odd}
+ J_H(s)^{1/k}\ge F(s)\qquad(0\le s<1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a smooth input use the rotation identity of Eriksson \cite[(17)--(19)]{Er2}.
+Let $X',Z',D'$ be an independent copy of $X,Z,D$ and write
+$B_\theta=\nabla^2H(Z\cos\theta-Z'\sin\theta)$.
+Differentiating and integrating by parts separately in $X,X'$ gives
+\[
+ \frac{d}{d\theta}\E H(Z\cos\theta-Z'\sin\theta)
+ =-\sin\theta\cos\theta\,\E\tr((D-D')B_\theta).
+\]
+Integration from $0$ to $\pi/2$ gives $-2\E H(Z)$ on the left by oddness.
+With the Frobenius norm,
+\[
+ \E\|D-D'\|_F^2
+ =2\E\tr D^2-2\|\E D\|_F^2
+ \le 2k\big((l+u)M-lu-M^2\big).
+\]
+Here $D^2\le(l+u)D-luI$ and $\|\E D\|_F^2\ge kM^2$.
+Since $\|B_\theta\|_F\le\sqrt k$ and $\int_0^{\pi/2}\sin\theta\cos\theta\,d\theta=1/2$, Cauchy--Schwarz gives
+\begin{equation}\label{ellipse}
+ \left(\frac{2\E H(Z)}{k}\right)^2\le \tfrac12(M-l)(u-M).
+\end{equation}
+Pass to $H_C$ by approximation.
+Using \eqref{eq:hom} we have
+\[
+ (M-l)(u-M)=\frac{s^2}{(1-s^2)^2}\big(1-s^2(1-b_s)^2\big).
+\]
+Thus
+\begin{equation}\label{eq:rotb}
+ 2b_s^2+s^2(1-b_s)^2\le1,\qquad
+ b_s\le\frac{1+\sqrt{2-s^2}}{2+\sqrt{2-s^2}}\le\frac1{\sqrt2}.
+\end{equation}
+The first upper bound is the larger root of the quadratic equation.
+Multiplying it by $-s/(2(1-s^2))$ gives $(\log F)'(s)$ by differentiation.
+Now \eqref{eq:score} gives $f'_{H_C}\ge(\log F)'$.
+Both functions vanish at zero, so integration followed by \eqref{eq:oddcone} proves \eqref{odd} for every admissible $H$.
+\end{proof}
+
+\subsection{Gaussian smoothing in the eigenbasis of the mean Hessian}
+\label{sec:spectral}
+
+We strengthen the bound on the interval containing both numerical applications.
+We will use the affine approximation estimate of Section~\ref{sec:tensor} along the interpolation.
+
+\begin{proposition}\label{prop:strong}
+For every $H$ as in Proposition~\ref{prop:odd} and $0\le s\le\sqrt{47}/10$, the left side of \eqref{odd} is at least $F_*(s)$.
+\end{proposition}
+
+Instead of rotating two copies of $Z$, we interpolate between $Z$ and a centered Gaussian.
+Each coordinate receives its own amount of Gaussian noise.
+The reason for choosing the amounts separately is that $\E D$ need not be scalar.
+The path below permits a sharp use of the spectral interval in each column of a matrix estimate.
+
+Fix $0<s\le\sqrt{47}/10$.
+For now, take a smooth input as in the approximation above.
+Use the notation $X,Z,D,l,u$ and $M=k^{-1}\E\tr D$ from Section~\ref{sec:rotation}.
+By rotation take $\E D$ diagonal with entries $\sigma_1,\ldots,\sigma_k\in[l,u]$.
+Let $e_i$ denote the resulting coordinate vectors.
+For the law of $Z$ we use the following two facts, valid for smooth scalar tests $g$ with derivatives of polynomial growth.
+\begin{equation}\label{eq:BLscore}
+ \E[Zg(Z)]=\E[D\nabla g(Z)],\qquad
+ \operatorname{Var}g(Z)\le\E\ip{\nabla g(Z)}{D\nabla g(Z)}.
+\end{equation}
+The first follows by integration by parts in $X$.
+For the second apply the Brascamp--Lieb variance inequality \cite[Theorem~4.1]{BLvar} to $g(\nabla V(X))$ under $e^{-V}$.
+Its gradient in $X$ is $D\nabla g(Z)$ and the inverse Hessian in that inequality is $D^{-1}$.
+Truncation is justified by the Gaussian tail bound and linear growth of the score.
+
+For $0<r<1$ and $\sigma\in[l,u]$ put $\theta=(\sigma-l)/(u-l)$.
+Define $v=v(r,\sigma)>0$ by
+\begin{equation}\label{eq:rho}
+ r=\left(\frac l{v+l}\right)^{1-\theta}
+   \left(\frac u{v+u}\right)^\theta .
+\end{equation}
+The right side decreases strictly from one to zero as $v$ increases from zero to infinity.
+Set
+\begin{equation}\label{eq:m}
+ Q(r,\sigma)=rv,\qquad
+ m(r,\sigma)=-\partial_r Q(r,\sigma)
+      =\frac{\sigma v+lu}{v+l+u-\sigma}.
+\end{equation}
+Indeed, $\partial_v\log r=-(v+l+u-\sigma)/((v+l)(v+u))$.
+The variance $Q$ decreases from $l^{1-\theta}u^\theta$ at $r=0$ to zero at $r=1$.
+Also
+\[
+ d(r,\sigma)=\sigma-m(r,\sigma)
+   =\frac{(\sigma-l)(u-\sigma)}{v+l+u-\sigma}.
+\]
+Write $Q_i=Q(r,\sigma_i)$, $m_i=m(r,\sigma_i)$ and $d_i=d(r,\sigma_i)$.
+
+\begin{lemma}\label{lem:smoothing}
+For
+\[
+ K(\sigma)=\int_0^1 d(r,\sigma)\,\frac{dr}{\sqrt r}
+\]
+we have
+\begin{equation}\label{eq:smoothbound}
+ \frac{2|\E H(Z)|}{k}
+ \le\left(\frac{2M(1-\eta)}{3k}\sum_{i=1}^k K(\sigma_i)\right)^{1/2},
+\end{equation}
+where $\eta=\tfrac32\int_0^1\sqrt r\,\eta_r\,dr$ with $\eta_r$ as in \eqref{eq:gain} below.
+For the limiting cone input, $\eta\ge(1-s)^5/(75(1+s)^2)$.
+\end{lemma}
+
+\begin{proof}
+Take $G_r$ independent of $Z$, centered Gaussian with independent coordinates of variance $Q_i$.
+Set $B=\nabla^2 H$ and
+\[
+ C(z)=\E_{G_r} B(\sqrt r\,z+G_r),\qquad C=C(Z),\qquad c_i=C e_i .
+\]
+Differentiating in $r$, using the Gaussian heat equation in each coordinate and \eqref{eq:BLscore} for the input $\sqrt r\,Z$, gives
+\begin{equation}\label{eq:derivC}
+ 2\frac{d}{dr}\E H(\sqrt r\,Z+G_r)
+   =\sum_i \E\ip{(D-m_i I)e_i}{c_i}.
+\end{equation}
+All terms on the right are bounded uniformly in $r$ for the fixed $s$.
+At $r=0$ the expectation on the left before differentiation is zero by oddness, and at $r=1$ it is $\E H(Z)$.
+
+We claim
+\begin{equation}\label{eq:energyC}
+ \sum_i \left(Q_i\E|c_i-\E c_i|^2+r\E\ip{c_i}{D c_i}\right)
+ \le r\,\E\tr D .
+\end{equation}
+In fact apply the variance estimate in \eqref{eq:BLscore} to each $C_{ji}(Z)$ and sum with weights $Q_i$.
+With $B$ and its derivatives inside $\E_{G_r}$ evaluated at $\sqrt r\,z+G_r$, the symmetry of third derivatives gives
+\[
+ \partial_{z_a} C_{ji}(z)=\sqrt r\,\E_{G_r}\partial_i B_{ja}.
+\]
+For each fixed $z$, projection onto the linear functions of $G_r$ and Gaussian integration by parts give the matrix inequality
+\begin{equation}\label{eq:projection}
+ \sum_i Q_i(\E_{G_r}\partial_i B)^{\mathsf T}(\E_{G_r}\partial_i B)
+ \ \le\ \E_{G_r} B^2-C(z)^2\ \le\ I-C(z)^2 .
+\end{equation}
+Indeed, on a vector $w$ the first quadratic form is the sum of squared coefficients of the vector-valued random variable $Bw$ against $(G_r)_i/\sqrt{Q_i}$.
+These random variables are orthonormal and centered.
+The last inequality uses $-I\le B\le I$.
+For equal noise variances this Gaussian projection estimate also appears in the proof of Proposition~7.1 in \cite[p.~12, (33)]{Pry}.
+Here the separate weights $Q_i$ match the column variances after the third derivatives are interchanged.
+Taking the trace against $rD$ at fixed $X$ in \eqref{eq:projection} and then averaging bounds the sum of weighted variances by $r\E\tr(D(I-C^2))$, proving \eqref{eq:energyC} since $\sum_i\ip{c_i}{D c_i}=\tr(DC^2)$.
+No commutation of $D$ with $B$ or $C$ is needed.
+
+To measure the loss in \eqref{eq:energyC}, let $Q_-=\min_i Q_i$, $Q_+=\max_i Q_i$ and $\lambda=Q_-/Q_+$.
+Let $c(z)=\tr(C(z)^2)/k$. The difference
+\[
+ P(z)=I-C(z)^2-\sum_i Q_i(\E_{G_r}\partial_i B)^{\mathsf T}(\E_{G_r}\partial_i B)
+\]
+is positive semidefinite by \eqref{eq:projection}.
+The sum is the matrix of second moments of the projection onto linear functions of $G_r$.
+Corollary~\ref{cor:hess} therefore gives $\tr P(z)\ge k(3-2\sqrt2)\lambda^2(1-c(z))^2$.
+Keeping $P$ when we take the trace against $rD$ saves at least $rl\,\E\tr P(Z)$ on the right of \eqref{eq:energyC}.
+
+We need a bound on $c(Z)$ for the first part of the interpolation. By symmetry of third derivatives, the derivative of $C$ in the direction $v$ has $ij$ entry
+$\sqrt r\,\E_{G_r}\partial_j (Bv)_i$. Gaussian projection of $Bv$ thus gives
+\[
+ \|DC(z)[v]\|_F^2
+ \le \frac r{Q_-}\E_{G_r}|Bv|^2\le\frac r{Q_-}|v|^2 .
+\]
+Oddness gives $C(0)=0$, so $\E c(Z)\le rM/Q_-$.
+Moreover $l(1-r)\le Q_i\le u(1-r)$ by \eqref{eq:m}, since $l\le m_i\le u$.
+By Jensen's inequality the right side of \eqref{eq:energyC} can consequently be replaced by
+\begin{equation}\label{eq:gain}
+ rkM(1-\eta_r),\qquad
+ \eta_r=(3-2\sqrt2)\frac lM\left(\frac lu\right)^2
+        \left(1-\frac{rM}{l(1-r)}\right)_+^2 ,
+\end{equation}
+where $y_+=\max(y,0)$.
+
+We next bound each term in \eqref{eq:derivC} in the quadratic form of \eqref{eq:energyC}.
+Replace $D$ by a random symmetric matrix $\widehat D$ with spectrum in $\{l,u\}$ and conditional mean $D$ given $X$.
+For example, use a uniform threshold in $[l,u]$ and round each eigenvalue to $u$ if it exceeds the threshold and to $l$ otherwise.
+This leaves every expectation in \eqref{eq:derivC} and \eqref{eq:energyC} unchanged.
+Define
+\[
+ w_i=(Q_i I+r\widehat D)^{-1}(\widehat D-m_iI)e_i.
+\]
+Then $\E w_i=0$.
+To check this, any function of $\widehat D$ equals its affine interpolant at $l,u$ evaluated on $\widehat D$.
+Its mean on $e_i$ is that interpolant at $\sigma_i$ times $e_i$.
+Thus with $\theta_i=(\sigma_i-l)/(u-l)$, the coefficient of $e_i$ in $\E w_i$ is
+\[
+ (1-\theta_i)\frac{l-m_i}{Q_i+rl}
+   +\theta_i\frac{u-m_i}{Q_i+ru}=0
+\]
+by \eqref{eq:m}.
+Moreover,
+\begin{align*}
+ \E\ip{w_i}{(Q_i I+r\widehat D)w_i}
+ &=\E\ip{w_i}{(\widehat D-m_i I)e_i}\\
+ &=\E\ip{\widehat D w_i}{e_i}=(\sigma_i-m_i)/r=d_i/r .
+\end{align*}
+For the penultimate step we used $\E w_i=0$, and the last follows from the defining equation for $w_i$.
+Consequently Cauchy--Schwarz gives
+\begin{align*}
+ \left|\E\ip{(D-m_i I)e_i}{c_i}\right|
+ &=\left|Q_i\E\ip{w_i}{c_i-\E c_i}
+       +r\E\ip{\widehat D w_i}{c_i}\right|\\
+ &\le\sqrt{d_i/r}\,
+  \left(Q_i\E|c_i-\E c_i|^2+r\E\ip{c_i}{D c_i}\right)^{1/2}.
+\end{align*}
+Summing and using \eqref{eq:gain} bounds the absolute value of \eqref{eq:derivC} by $\sqrt{kM(1-\eta_r)\sum_i d_i}$.
+Integrate in $r$ and apply Cauchy--Schwarz with weights $\sqrt r$ and $1/\sqrt r$.
+This gives \eqref{eq:smoothbound} with
+$\eta=\tfrac32\int_0^1\sqrt r\,\eta_r\,dr$.
+The quantity is continuous in $M$ at fixed $s$.
+For a cone input, after taking limits and using $b_s\le1$ in \eqref{eq:hom}, we have $M/l\le1/(1-s)$.
+Set $R=(1-s)/(2-s)$. For $0\le r\le R$,
+\[
+ 1-\frac{rM}{l(1-r)}
+ \ \ge\ \frac{1-r/R}{1-r}\ge 1-r/R .
+\]
+Since $\tfrac32\int_0^R\sqrt r(1-r/R)^2\,dr=8R^{3/2}/35$, this yields
+\[
+ \eta\ge (3-2\sqrt2)\frac{(1-s)^3}{(1+s)^2}\frac8{35}R^{3/2}
+ \ge\frac{(1-s)^5}{75(1+s)^2}.
+\]
+For the last step use $R\ge(1-s)/2$, $(1-s)^{3/2}\ge(1-s)^2$ and $8(3-2\sqrt2)/(35\cdot 2^{3/2})>1/75$.
+\end{proof}
+
+\subsection{A scalar bound for the smoothed score}\label{sec:scalar}
+
+The noise in the preceding argument depends on the eigenvalues of the mean Hessian.
+We first reduce those eigenvalues to their mean $M$.
+It is important to keep the dependence on $M$ in both the size of the integrand and its exponent.
+For a cone, homogeneity then expresses both in terms of the same unknown derivative $f'_{H_C}(s)$.
+
+Fix $0<s\le\sqrt{47}/10$ and put $x=s^2$.
+Let $Y$ have density $\frac32\sqrt{1-y}$ on $(0,1)$ and write
+\[
+ W=(1-xY^2)^{-5/4},\qquad L=\tfrac s2\operatorname{arctanh}(sY).
+\]
+\Needspace{4\baselineskip}
+\begin{lemma}\label{lem:scalarK}
+The function $K$ is concave on $[l,u]$. For $\theta=(\sigma-l)/(u-l)$ we have
+\begin{equation}\label{eq:Kint}
+ K(\sigma)=\tfrac23(\sigma-l)(u-\sigma)(1-x)
+ \E\!\left[W\exp\big((\theta-\tfrac12)\operatorname{arctanh}(sY)\big)\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Substituting \eqref{eq:rho} in the integral defining $K$, the factor
+$v+l+u-\sigma$ in the denominator of $d(r,\sigma)$ cancels with the one
+in $-\partial_v\log r$. We obtain
+\[
+ K(\sigma)=(\sigma-l)(u-\sigma)
+ \int_0^\infty\frac{\sqrt{r(v)}}{(v+l)(v+u)}\,dv .
+\]
+Set $y=v/(1+v)$. Then $l/(v+l)=(1-y)/(1+sy)$ and
+$u/(v+u)=(1-y)/(1-sy)$. In particular
+\begin{align*}
+ \frac{dv}{(v+l)(v+u)}&=\frac{(1-x)\,dy}{1-xy^2},\\
+ \sqrt{r(v)}&=\frac{\sqrt{1-y}}{(1-xy^2)^{1/4}}
+       \exp\big((\theta-\tfrac12)\operatorname{arctanh}(sy)\big).
+\end{align*}
+Multiplication gives \eqref{eq:Kint}.
+For fixed $y$ the dependence on $\theta$ is proportional to
+$\theta(1-\theta)e^{\lambda\theta}$, where
+$0\le\lambda=\operatorname{arctanh}(sy)<1$ since $s<7/10$ and $17/3<e^2$.
+The second derivative divided by $e^{\lambda\theta}$ is
+\[
+ -2+2\lambda(1-2\theta)+\lambda^2\theta(1-\theta)
+ \le -2+2\lambda\le0 .
+\]
+Concavity follows since $\theta$ is affine in $\sigma$.
+\end{proof}
+
+\begin{lemma}\label{lem:scalar-test}
+With $s,x,W,L$ as above, define
+\[
+ R_x(a)=(1-a^2x)(1-ax)\E[W e^{-aL}].
+\]
+If $a\ge0$ satisfies $\frac94(1-a)^2\le R_x(a)$, then
+\begin{equation}\label{eq:alpha}
+ a\ge\alpha(x):=\frac13+\frac{71}{945}x+\frac{x^2}{35}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $\frac94(1-a)^2-R_x(a)$ is strictly decreasing on $[0,3/8]$.
+To see this, use $0\le L\le x/(2(1-x))\le x$.
+The chord bound for the convex function $z\mapsto(1-xz)^{-5/4}$ on $[0,1]$
+gives $W\le1+2Y^2$, since $x<1/2$ and $2^{5/4}<3$.
+As $\E Y^2=8/35$, differentiation gives
+\[
+ |R'_x(a)|\le x(2a+2)\E W<\frac{33}{16}
+ <\frac{45}{16}\le\frac92(1-a).
+\]
+Since $\alpha(x)\le\alpha(47/100)<3/8$, it suffices to show that the difference
+is positive at $a=\alpha(x)$.
+
+To check this sign, use $L\ge xY/2$ and the quadratic Taylor upper bound
+\[
+ e^{-aL}\le e^{-axY/2}\le1-\frac{axY}{2}+\frac{a^2x^2Y^2}{8}.
+\]
+For $m=0,1,2$ write
+\[
+ T_m=\E[WY^m]=\sum_{j\ge0}c_{j,m}x^j,\qquad
+ c_{j,m}=\frac{(5/4)_j}{j!}\frac{(2j+m)!}{(5/2)_{2j+m}},
+\]
+where $(b)_0=1$ and $(b)_j=b(b+1)\cdots(b+j-1)$.
+These identities follow by expanding $W$ and using
+$\E Y^i=i!/(5/2)_i$, obtained by integration by parts.
+The coefficients decrease in $j$ since
+\[
+ \frac{c_{j+1,m}}{c_{j,m}}=
+ \frac{4j+5}{4j+4}
+ \frac{(4j+2m+2)(4j+2m+4)}{(4j+2m+5)(4j+2m+7)}<1 .
+\]
+Define
+\[
+ U_m=(1-x)\sum_{j=0}^3 c_{j,m}x^j+
+ \begin{cases}c_{4,m}x^4,&m=0,2,\\0,&m=1.\end{cases}
+\]
+Bounding the tail geometrically for $m=0,2$ and dropping it for $m=1$
+gives $(1-x)T_m\le U_m$ for $m=0,2$ and $(1-x)T_1\ge U_1$.
+Thus at $a=\alpha(x)$ the difference multiplied by $1-x$ is at least
+\begin{equation}\label{eq:certificate}
+ P(x)=\frac94(1-x)(1-a)^2
+ -(1-a^2x)(1-ax)\left(U_0-\frac{ax}{2}U_1+\frac{a^2x^2}{8}U_2\right).
+\end{equation}
+Writing $P(x)=\sum_{j=0}^{18}p_jx^j$, multiplication gives
+\begin{align*}
+ &p_0=p_1=0,\qquad p_2=\frac{3}{10780},\\
+ &1000p_3>32,\qquad 1000p_4>-51,\qquad 1000p_5>-27,\\
+ &p_j>0\quad(6\le j\le9),\qquad p_j>-1/10000\quad(10\le j\le18).
+\end{align*}
+In particular, for $0<x\le47/100$,
+\[
+ P(x)\ge \frac{3x^2}{10780}
+ +\frac{x^3}{1000}\left(32-51x-27x^2-\frac{x^7}{10(1-x)}\right)>0.
+\]
+The parenthesis is decreasing and positive at $47/100$.
+This proves \eqref{eq:alpha}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:strong}]
+Take $0<s\le\sqrt{47}/10$ and write $x=s^2$.
+For the smooth approximants, Lemmas~\ref{lem:smoothing} and~\ref{lem:scalarK}
+and Jensen's inequality give
+\[
+ \left(\frac{2\E H(Z)}k\right)^2\le\frac{2M(1-\eta)}{3}K(M),
+ \qquad M=\frac1k\sum_i\sigma_i .
+\]
+By the approximation in Section~\ref{sec:rotation} and continuity in
+\eqref{eq:Kint}, this estimate passes to any cone input $H_C$.
+We now use homogeneity. Put $a=1-b_s$, which is positive by \eqref{eq:rotb}.
+Then \eqref{eq:hom} gives
+\[
+ M=\frac{1-ax}{1-x},\quad \frac{M-l}{u-l}=\frac{1-as}{2},\quad
+ (M-l)(u-M)=\frac{x(1-a^2x)}{(1-x)^2}.
+\]
+In particular the exponential in \eqref{eq:Kint} at $\sigma=M$ is $e^{-aL}$.
+By \eqref{eq:score} the last estimate for the smoothed score becomes
+\[
+ \frac{x(1-a)^2}{(1-x)^2}
+ \le\frac{4x(1-\eta)}{9(1-x)^2}(1-a^2x)(1-ax)\E[W e^{-aL}].
+\]
+Thus Lemma~\ref{lem:scalar-test} first gives $a\ge\alpha(x)$.
+The function $R_x$ is decreasing while $a\ge0$ and both factors $1-a^2x$, $1-ax$ are nonnegative, as holds here by $l\le M\le u$.
+The strict test at $\alpha(x)$ in the proof of that lemma now gives
+$|1-a|\le\sqrt{1-\eta}\,(1-\alpha(x))$.
+Using $1-\alpha(x)\ge5/8$ we obtain
+\begin{equation}\label{eq:score-refined}
+ b_s\le 1-\alpha(s^2)-\frac{(1-s)^5}{240(1+s)^2}.
+\end{equation}
+Using \eqref{eq:score} again and integrating from zero gives
+\begin{align*}
+ f_{H_C}(s)&\ge -\frac14\int_0^{s^2}\frac{1-\alpha(y)}{1-y}\,dy
+       +\frac1{480}\int_0^s\frac{z(1-z)^4}{(1+z)^3}\,dz\\
+ &\ge\frac{19}{135}\log(1-s^2)-\frac{7s^2}{270}-\frac{s^4}{280}
+       +\frac{1-(1-s)^8(1+8s)}{34560}
+ =\log F_*(s).
+\end{align*}
+The second integral was bounded below using $(1+z)^{-3}\ge(1-z)^3$.
+
+The identity \eqref{eq:oddcone} gives the same lower estimate for all
+admissible $H$. At $s=0$ equality holds.
+On this interval $1-\alpha(s^2)\le2/3$, whereas the upper bound on $b_s$ in \eqref{eq:rotb} exceeds $2/3$. Integration gives $F_*(s)>F(s)$ for $s>0$ in the stated range.
+\end{proof}
+
+To compare the bound with the variance estimate, let $J$ have probabilities $\Prob\{J=j\}=v_j(C)$ with $C=C^+$ in $\R^k$.
+Since $H_C$ is homogeneous of degree two, the calculation in \eqref{eq:oddcone} gives
+\[
+ f_{H_C}(s)=\tfrac12\log(1+s)+k^{-1}\log\E e^{-J\operatorname{arctanh}(s)} .
+\]
+Here $\E J=k/2$ by orthogonal decomposition and the master Steiner formula.
+The quadratic coefficient at zero is $\operatorname{Var}(J)/(2k)-1/4$, while that of $\log F_*$ is $-1/6+1/960=-53/320$.
+The resulting inequality $\operatorname{Var}(J)\ge 27k/160$ improves on $k/6$ but is weaker than \eqref{eq:varself}. The value of the interpolation is its control of the full generating function on the interval in \eqref{eq:strongF}.
+
+\subsection{The maximizing parameter for volume}\label{sec:location}
+
+\begin{proof}[Proof of \eqref{eq:finite2}]
+For a fixed self-dual cone use $b_C$ as in Section~\ref{sec:converse}.
+By homogeneity, $b_C(t)=J_{H_C}(s)^{1/k}/\sqrt{1+s}$ for $s=1/(2t-1)$.
+Set $s_0=6831/10000$ and $t_0=(1+s_0)/(2s_0)=16831/13662$.
+As $s_0^2<47/100$, equations \eqref{eq:score} and
+\eqref{eq:score-refined} give
+\begin{align*}
+ \left.\frac{d}{dt}\log\!\big(\sqrt{4-2t}\,b_C(t)\big)\right|_{t=t_0}
+ &=\frac{s_0^2}{1+s_0}+\frac{s_0^3 b_{s_0}}{1-s_0^2}-\frac{s_0}{3s_0-1}\\
+ &\le\frac{s_0^2}{1+s_0}+\frac{s_0^3(1-\alpha(s_0^2))}{1-s_0^2}
+       -\frac{s_0}{3s_0-1}\\
+ &<-\frac{1}{50000}.
+\end{align*}
+Here $ds/dt=-2s^2$ and $(4-2t_0)^{-1}=s_0/(3s_0-1)$.
+The last inequality follows by rational substitution in \eqref{eq:alpha}.
+By log-concavity, $\sqrt{4-2t}\,b_C(t)$ is nonincreasing from $t_0$ to $2$.
+Its infimum over $C$ has the same property.
+Hence a maximizer in \eqref{Euclid} can be chosen with $t_*\le t_0$, without differentiating the infimum.
+Now $v=1-t_*/2\ge\eta:=10493/27324$ in \eqref{eq:retain}.
+For $n\ge2$, apply Lemma~\ref{lem:retain} with this $\eta<2/5$ and take
+the infimum over $A$. Since $(1+\eta)/2=37817/54648$, this proves
+\eqref{eq:finite2}.
+For $n=1$ the assertion follows from $r_1=1$ and $r_\infty\le1$.
+\end{proof}
+
+\subsection{Consequences for volume and illumination}
+
+By \eqref{eq:oddcone}, Propositions~\ref{prop:odd} and~\ref{prop:strong} prove the lower bounds of Theorem~\ref{thm:bounds}.
+In \eqref{Euclid} take $s=6831/10000$ and $t=(1+s)/(2s)$. We obtain
+\begin{equation}\label{numeric}
+ r_\infty\ge\sqrt{(2-t)(2-1/t)}\,F_*(s)
+ =\sqrt{\frac{3s-1}{s(1+s)}}\,F_*(s)>0.86328840 .
+\end{equation}
+
+A direction illuminates a boundary point if the ray from that point in the direction meets the interior.
+Normalize the width to one.
+If $N(x)$ is the set of outer unit normals at $x\in\partial K$, then $x-u\in K$ for $u\in N(x)$, by the opposite support point property.
+Moreover a direction $v$ illuminates $x$ if $\ip vu<0$ for every $u\in N(x)$.
+Indeed the support inequalities at the active normals become strict along that ray, uniformly in a neighborhood of those normals by compactness.
+The remaining support inequalities have uniform slack at $x$.
+
+Fix $\delta>0$ so small that $c_\delta=1-(1+2\delta)^2/2>0$.
+Take a $\delta$-net of $\partial K$ of size at most $(1+2/\delta)^n$ by a maximal separated packing in a unit ball.
+For each net point $z$, let $A_z$ be the union of $N(x)$ over $x\in\partial K$ with $|x-z|\le\delta$.
+It is compact by closedness of the normal relation.
+For $u\in N(x)$ and $u'\in N(x')$ in this union,
+\[
+ |u-u'|\le |x-x'|+|(x-u)-(x'-u')|\le 2\delta+1.
+\]
+Thus $A_z$ is admissible for $P_n(c_\delta,0)$.
+The negative of its polar has spherical measure at least $P_n(c_\delta,0)$ and its interior illuminates the entire patch.
+Its boundary has measure zero, since the corresponding convex cone has nonempty interior and boundary of Lebesgue measure zero.
+
+Choose $M$ independent uniform directions.
+The probability that some patch is missed is at most
+$(1+2/\delta)^n\exp(-M P_n(c_\delta,0))$.
+Taking $M=\lceil(1+n\log(1+2/\delta))/P_n(c_\delta,0)\rceil$ makes this less than one.
+Now take $\delta=1/n$ for large $n$.
+The corresponding parameter $t_\delta=2/(1+2\delta)^2$ satisfies $|t_\delta-2|=O(1/n)$.
+Since $\log p$ is concave and finite near $2$, it is locally Lipschitz there.
+Thus $p(t_\delta)^n\ge C p(2)^n$ for an absolute $C>0$.
+By \eqref{cdfFinite} and the normal tail bound in Proposition~\ref{prop:lower},
+$P_n(c_\delta,0)\ge C' n^{-1/2}p(2)^n$.
+Substitution in the choice of $M$ proves the first part of \eqref{illum}.
+The stronger lower bound for $p$ at $t=2$ gives the second.
+
+The strict comparisons in \eqref{numeric} and \eqref{illum} can be made
+with rational arithmetic. For $x=s^2$ set
+\[
+ z=\frac{7x}{270}+\frac{x^2}{280}-\Delta(s),\qquad
+ L_5(z)=\sum_{j=0}^{5}\frac{(-z)^j}{j!}.
+\]
+In both cases $0<z<1$, so $0<L_5(z)<e^{-z}$ by the alternating series.
+Hence $(\sqrt A\,F_*(s))^{270}$ exceeds
+\[
+ A^{135}(1-x)^{38}L_5(z)^{270}.
+\]
+For $s=6831/10000$ and $A=(3s-1)/(s(1+s))$, the latter rational number
+exceeds $(86328840/10^8)^{270}$. For $s=1/3$ and $A=3/4$, it exceeds
+$(10^8/117741089)^{270}$. These are the required comparisons for
+$r_\infty$ and $p(2)$, respectively.
+
+\section{Intrinsic volumes of sublinear degree}\label{sec:small}
+
+We prove Theorems~\ref{thm:small}, \ref{thm:univ} and \ref{thm:reflected}.
+The first step is a second-order expansion of the conic transform with a remainder uniform in the dimension. We then obtain upper and lower bounds for the parallel-volume polynomial on the scale at which its first nonconstant coefficient is visible.
+
+\subsection{A uniform expansion for cone potentials}
+
+\begin{lemma}\label{lem:mgf}
+For every self-dual cone $C\subset\R^k$, $H=H_C$ as in \eqref{eq:oddcone} and $g$ standard Gaussian,
+\begin{equation}\label{eq:mgf}
+ \frac1k\log\E e^{sH(g)}
+ =\left(\frac14+\frac{\nu_C}{2}\right)s^2+O(|s|^3)\qquad(|s|\le1/2)
+\end{equation}
+with an absolute constant.
+\end{lemma}
+
+\begin{proof}
+For a second, independent standard Gaussian $g'$ put
+\[
+ A(x)=\int_0^1\E_{g'}\nabla H(tx+\sqrt{1-t^2}\,g')\,dt,\qquad
+ T(x)=\ip{\nabla H(x)}{A(x)} .
+\]
+As $H$ is centered, the Gaussian covariance formula reads
+\begin{equation}\label{eq:covar}
+ \E H(g)f(g)=\E\ip{A(g)}{\nabla f(g)} .
+\end{equation}
+Indeed, differentiate $\E[f(g)H(tg+\sqrt{1-t^2}\,g')]$ in $t$ and integrate by parts in both Gaussians.
+The terms with second derivatives of $H$ cancel, leaving
+$\E\ip{\nabla f(g)}{\nabla H(tg+\sqrt{1-t^2}\,g')}$.
+Integrating from zero to one gives \eqref{eq:covar}. The argument first applies to smooth compactly supported tests and extends to $f=H$ and $f=e^{sH}$ by cutoff and Gaussian domination, since $|H(x)|\le q(x)$ and $|\nabla H(x)|=|x|$. The second derivatives can be taken weakly, or one may convolve $H$ with smooth approximate identities.
+
+Let $\E_s$ denote expectation with density proportional to $e^{sH-q}$. Differentiating the log moment generating function and using \eqref{eq:covar} gives
+\[
+ \frac{d}{ds}\log\E e^{sH(g)}=s\E_s T,\qquad \E_0 T=\operatorname{Var}H(g).
+\]
+We bound the variation of $\E_s T$.
+Since $\nabla H$ is $1$-Lipschitz, $A$ is $1/2$-Lipschitz and $|A(x)|\le\sqrt{|x|^2+k}$.
+Thus $|\nabla T(x)|\le |A(x)|+|x|/2$ almost everywhere.
+Integration by parts gives
+\[
+ k=\E_s\ip{x}{x-s\nabla H(x)}\ge(1-|s|)\E_s|x|^2 .
+\]
+The potential $q-sH$ has Hessian at least $I/2$.
+The Brascamp--Lieb inequality therefore gives $\operatorname{Var}_s T+\operatorname{Var}_s H=O(k)$.
+For these locally Lipschitz tests one can first cut off and smooth them, and smooth the potential with the same lower Hessian bound. Quadratic growth, the gradient bounds and Gaussian tails justify the limits.
+It follows that $|(\E_s T)'|=|\operatorname{Cov}_s(T,H)|=O(k)$.
+Integrating and using $\operatorname{Var}H(g)=k/2+\operatorname{Var}J$ from the proof of Theorem~\ref{thm:variance} proves the lemma.
+\end{proof}
+
+Write $\nu_n=\inf_{C=C^+\subset\R^n}\nu_C$ and $\beta_n=1/4-\nu_n/2$. Since the generating polynomials multiply under orthogonal products, $n\nu_n$ is subadditive, so $\nu_n\to\nu_*$.
+For $R>2$ put $p_0=1/(R-1)$.
+For $t=R/2$, the master Steiner formula gives
+\[
+ \mathcal W_C\big(\sqrt{1-1/t}\big)
+   =(1-p_0)^{k/2}\E e^{-p_0 H_C(g)} .
+\]
+Indeed the conditional moment of $e^{-p_0 H_C}$ at $J=j$ is
+$(1+p_0)^{-j/2}(1-p_0)^{-(k-j)/2}$.
+Taking logarithms, applying \eqref{eq:mgf} and taking the infimum gives
+\begin{equation}\label{eq:mindual}
+ \log\!\left(\sqrt{1+p_0}\,p(R/2)\right)
+ =-\beta p_0^2+O(p_0^3)\qquad(R\to\infty).
+\end{equation}
+
+\subsection{Parallel volumes on the scale of the first correction}
+
+For $K$ of width two let
+\[
+ P_K(z)=\sum_{j=0}^n\binom nj a_j(K)z^j(1-z)^{n-j},
+ \qquad q_n(z)=\min_K P_K(z) \quad(0<z<1).
+\]
+Thus $P_K(z)$ is the volume of $(1-z)B^n+zK$ divided by $\kappa_n$ for real $0\le z\le1$.
+By \eqref{parallel}, for $R=1+1/z$,
+\[
+ q_n(z)=\left(\frac{D_n(R)}{R-1}\right)^n .
+\]
+The following two bounds have absolute constants for all $n$ and all sufficiently small $z>0$:
+\begin{equation}\label{eq:qnsandwich}
+ -n\beta z^2-O(nz^3+z)\ \le\ \log q_n(z)\
+ \le -n\beta_n z^2+O(nz^3+z).
+\end{equation}
+
+For the lower bound take $t=R/2$ in \eqref{profile}. The factor $\sqrt{R^2-2t}/(R-1)$ is $\sqrt{1+z}$. Apply \eqref{eq:mindual} with $p_0=z$ and use \eqref{DFinite}, whose prefactor has logarithm $O(z)$.
+
+For the upper bound let $C\subset\R^n$ be self-dual and use as centers
+\[
+ A=\sqrt2\,(C\cap B^n).
+\]
+Acuteness gives $\diam A\le2$.
+For $U$ uniform on $\sph^{n-1}$ write $Y=H_C(-U)=|\Pi_C(-U)|^2-1/2$. If $Y>-1/2$, test membership of $rU$ in $A^R$ against the center
+$\sqrt2\,\Pi_C(-U)/|\Pi_C(-U)|$.
+The resulting bound for the radial function $r(U)$ of $A^R$ is
+\[
+ \frac{r(U)}{R-1}\le
+ \sqrt{(1+z)^2-(1-2Y)z^2}-z\sqrt{1+2Y}.
+\]
+By the tangent bound at $(1+z)^2$ for the first square root and the identity
+$\sqrt{1+2Y}=1+Y-2Y^2/(1+\sqrt{1+2Y})^2$, this gives
+\begin{equation}\label{eq:radialY}
+ \log\frac{r(U)}{R-1}
+ \le-\frac{z^2}{2(1+z)}-\frac{zY}{1+z}+4zY^2 .
+\end{equation}
+We used $\log v\le v-1$ and enlarged the last coefficient from two to four. At $Y=-1/2$ the right side is at least $z$ for $z\le1$, which suffices since the center zero gives $r(U)\le R$.
+
+By homogeneity, Jensen's inequality in the independent Gaussian radius and Lemma~\ref{lem:mgf} give
+\begin{equation}\label{eq:sphmgf}
+ \log\E e^{nwY}\le\log\E e^{wH_C(g)}
+ \le n\left((1/4+\nu_C/2)w^2+O(|w|^3)\right),\qquad |w|\le 1/2 .
+\end{equation}
+In particular there are absolute $c>0$ and $L<\infty$ with $\E e^{cnY^2}\le L$.
+Indeed for $0\le u\le 1/2$, applying the exponential bound with $w$ a sufficiently small constant times $\pm u$ gives $\Prob\{|Y|>u\}\le 2 e^{-2cnu^2}$. Integrate this estimate and use $|Y|\le1/2$.
+
+Integrate the $n$th power of the radial bound with respect to $U$.
+In the expectation of the exponential on the right of \eqref{eq:radialY} multiplied by $n$, apply H\"older with exponents $(1-\lambda)^{-1}$ and $\lambda^{-1}$, where $\lambda=4z/c<1/2$.
+The quadratic term costs at most $\lambda\log L$ on the logarithmic scale.
+For the linear term use \eqref{eq:sphmgf} at $w=-z/((1+z)(1-\lambda))$. We obtain
+\begin{align*}
+ \log q_n(z)
+ &\le\log\frac{|A^R|}{\kappa_n(R-1)^n}\\
+ &\le -\frac{nz^2}{2(1+z)}
+ +n\left(\frac14+\frac{\nu_C}2\right)\frac{z^2}{(1+z)^2(1-\lambda)}
+ +O(nz^3+z) .
+\end{align*}
+Taking the infimum over $C$ proves the other half of \eqref{eq:qnsandwich}.
+Letting $n\to\infty$ at a fixed small $z$ yields
+$\log(D(R)/(R-1))=-\beta z^2+O(z^3)$.
+Exponentiating gives \eqref{eq:large}.
+
+\subsection{A uniform estimate for each body}
+
+We prove the following estimate with an absolute error constant, for every body $K$ of width two, $n\ge4$ and all real $z$ in an absolute neighborhood of zero:
+\begin{equation}\label{eq:pointpoly}
+ \log P_K(z)=-nb_K z^2+O(n|z|^3).
+\end{equation}
+The estimate must retain cancellation between a fluctuation of the support function and a correction from the radial function. Bounding either term by its maximum would lose the scale in \eqref{eq:univ}.
+
+Translate $K$ to contain the origin. We can assume that its support function on the unit sphere is smooth. Indeed, averaging it against a smooth approximate identity on the rotation group preserves constant width, the inclusion of the origin and the bound $K\subset 2B^n$. The resulting support functions converge uniformly. All the parallel volumes and intrinsic volumes converge by continuity.
+Write $h_K=1+f$ on $\sph^{n-1}$, and for this subsection take derivatives on the unit sphere with its standard metric.
+The function $f$ is odd and
+\begin{equation}\label{eq:curv}
+ |f|\le1,\qquad |\nabla f|\le2,\qquad
+ -I\le\nabla^2 f+fI\le I.
+\end{equation}
+In fact $h_K(u)u+\nabla f(u)$ belongs to $K$ and the Hessians of the homogeneous support functions of $K$ and $-K$ are positive semidefinite. Restricting to the tangent space gives the last two matrix inequalities.
+
+Since $K+(-K)=2B^n$, the function $1+zf$ supports the body
+\[
+ K_z=\tfrac{1+z}2 K+\tfrac{1-z}2(-K),\qquad |z|\le1 .
+\]
+Its normalized volume equals $P_K(z)$ by polynomial continuation from $[0,1]$.
+Let $r_z(u)$ be its radial function and put $G=f^2+|\nabla f|^2$.
+We have
+\begin{equation}\label{eq:radexp}
+ \log r_z(u)=zf(u)-\tfrac12z^2G(u)+O(|z|^3)
+\end{equation}
+uniformly in $u$. To see this, take a supporting normal $v$ at $r_z(u)u$. Then
+\[
+ r_z(u)u=v+z(f(v)v+\nabla f(v)).
+\]
+In particular $|u-v|=O(|z|)$. The derivative of the parenthesized vector along the sphere is $\nabla^2 f+f I$, bounded by \eqref{eq:curv}.
+Projecting onto $u^\perp$ gives $v-\ip vu u=-z\nabla f(u)+O(z^2)$.
+Hence $\ip vu=1-z^2|\nabla f(u)|^2/2+O(|z|^3)$, while Taylor's formula on the short arc gives $f(v)=f(u)-z|\nabla f(u)|^2+O(z^2)$.
+Use $r_z(u)\ip vu=1+zf(v)$ to get \eqref{eq:radexp}.
+
+Let $m=n-1$, $F=nf$, and let expectations here be for normalized area measure on $\sph^m$. Write $\E_t$ for the tilt by $e^{tF}$. We claim that for $|t|\le1/8$,
+\begin{equation}\label{eq:sphtilt}
+ \log\E e^{tF}=\tfrac12 t^2\E F^2+O(n|t|^3),
+ \qquad \E_t G=\E G+O(|t|).
+\end{equation}
+Here are the details of the estimates on the sphere.
+For a smooth centered function $J$, let $u$ solve $-\Delta u=J$ with zero mean, where $\Delta$ has nonpositive spectrum.
+We use
+\begin{equation}\label{eq:sphinv}
+ \|\nabla u\|_\infty\le\frac{\|\nabla J\|_\infty}{m-1},\qquad
+ \|\nabla^2 u\|_\infty\le\frac{\|\nabla^2 J\|_\infty+2\|J\|_\infty}{2m},
+\end{equation}
+using the operator norm for Hessians.
+The smooth solution is given by the spherical harmonic expansion with the constant term omitted.
+With $\Delta$ on tensors denoting the trace of the second covariant derivative, commutation gives
+\[
+ (-\Delta+m-1)\nabla u=\nabla J,\qquad
+ (-\Delta+2m)\nabla^2 u=\nabla^2J-2J I .
+\]
+For the second identity, commuting the derivatives of $u_{ij}$ gives
+$\Delta u_{ij}=(\Delta u)_{ij}+\mathrm{Ric}_{ia}u_{aj}+\mathrm{Ric}_{ja}u_{ia}-2R_{iajb}u_{ab}$ with repeated indices summed.
+On the unit sphere $\mathrm{Ric}=(m-1)I$ and $R_{iajb}=\delta_{ij}\delta_{ab}-\delta_{ib}\delta_{aj}$.
+The bounds follow at a maximum of a directional component or its negative, using parallel transport of the testing unit vector on each geodesic through that point.
+
+We also have $\operatorname{Var}_t h\le(4/n)\E_t|\nabla h|^2$. Indeed, for $L=\Delta+t\ip{\nabla F}{\nabla\,\cdot\,}$, integration by parts gives
+\[
+ \E_t(Lh)^2=\E_t\|\nabla^2h\|_F^2+
+ \E_t\ip{\nabla h}{((m-1)I-t\nabla^2F)\nabla h}.
+\]
+This follows by integrating $L|\nabla h|^2/2$ and using the first commutation formula above.
+The matrix is at least $(n/4)I$ since $\|\nabla^2F\|_\infty\le2n$.
+Applying the estimate to a first nonconstant eigenfunction of the self-adjoint operator $-L$ on the compact sphere gives the variance inequality.
+
+Take $J=F$ in \eqref{eq:sphinv} and write $T=\ip{\nabla u}{\nabla F}$.
+Both derivatives of $u$ in \eqref{eq:sphinv} are bounded by absolute constants, so $|\nabla T|=O(n)$. Also $|\nabla G|=|2(\nabla^2 f+fI)\nabla f|\le4$.
+The variance inequality and Cauchy--Schwarz now give
+\[
+ |(\E_t T)'|=|\operatorname{Cov}_t(T,F)|=O(n),\qquad
+ |(\E_t G)'|=O(1).
+\]
+Integration by parts yields $\E_t F=t\E_t T$ and $\E T=\E F^2$, proving \eqref{eq:sphtilt}.
+For $J=G-\E G$, the first estimate of \eqref{eq:sphinv} in the same integration by parts gives, for every real $v$,
+\begin{equation}\label{eq:Gmgf}
+ \log\E e^{v(G-\E G)}\le\frac{8v^2}{m-1}.
+\end{equation}
+Indeed the absolute logarithmic derivative is at most $16|v|/(m-1)$.
+
+By radial integration $P_K(z)=\E r_z^n$.
+In \eqref{eq:radexp} the logarithm of this expectation is, up to $O(n|z|^3)$, the logarithm of $\E e^{zF-nz^2G/2}$.
+For its lower bound use Jensen under $\E_z$ and \eqref{eq:sphtilt}.
+For its upper bound center $G$ and apply H\"older with exponents $(1-|z|)^{-1}$ and $1/|z|$ for $z\ne0$.
+Equations \eqref{eq:sphtilt} and \eqref{eq:Gmgf} give
+\[
+ \log P_K(z)=\tfrac12 z^2(\E F^2-n\E G)+O(n|z|^3)
+\]
+since $\E F^2=O(n)$ by the variance bound at zero.
+The coefficient of $z^2$ in $\log P_K$ equals that in $P_K$ because $a_0=a_1=1$. It is $\binom n2(a_2-1)=-nb_K$, proving \eqref{eq:pointpoly}.
+
+In particular $b_K=O(1)$ uniformly.
+Take $z=1/\sqrt n$ in \eqref{eq:qnsandwich} and \eqref{eq:pointpoly} and minimize over $K$. This gives
+\begin{equation}\label{eq:betaK}
+ \beta_n-O(n^{-1/2})\le\max_K b_K\le\beta+O(n^{-1/2}).
+\end{equation}
+The maximum therefore tends to $\beta$.
+
+\subsection{Extraction of small coefficients}
+
+For the smallest degrees the real estimate \eqref{eq:pointpoly} needs a companion bound on a complex disk:
+\begin{equation}\label{eq:disk}
+ |P_K(w)|\le (1+|w|^2)^{n/2}\qquad(w\in\mathbb C).
+\end{equation}
+Indeed, $P_K(z)$ is even and at most one on $[-1,1]$ by the representation using $K_z$ and Brunn--Minkowski applied to $K_z$ and its reflection.
+The expansion in the two weights of $K$ and $-K$ has nonnegative mixed-volume coefficients.
+At complex $w$, apply the triangle inequality, use the absolute values of $(1+w)/2,(1-w)/2$ as the two weights and normalize them to sum to one. This gives
+\[
+ |P_K(w)|\le
+ \left(\frac{|1+w|+|1-w|}{2}\right)^n
+ \le (1+|w|^2)^{n/2}.
+\]
+Write $P_K(w)=\sum_m c_m w^m$.
+Cauchy's estimate on $|w|=1/\sqrt n$ gives $|c_m|\le \sqrt e\,n^{m/2}$. Here $c_0=1$, $c_2=-nb_K$ and $c_m=0$ for odd $m$.
+For $2\le j=o(\sqrt n)$ convert powers back to the Bernstein basis:
+\begin{equation}\label{eq:bern}
+ a_j(K)=\sum_{m=0}^j\frac{\binom jm}{\binom nm} c_m
+       =1-\frac{b_K j(j-1)}{n-1}+O(j^4/n^2).
+\end{equation}
+Indeed, summing the first expression against the binomial probabilities recovers $P_K$ since the expectation of $\binom Xm$ for $X$ binomial with parameters $n,z$ is $\binom nm z^m$.
+Each binomial ratio is at most $(j/n)^m$, so the tail starting at $m=4$ is bounded by a geometric series.
+Taking logarithms proves \eqref{eq:univ} in this range.
+
+\subsection{Degrees at and above the square-root scale}
+
+It remains by passage to subsequences to treat $j=o(n)$ with $j/\sqrt n$ bounded below by a positive constant.
+For $X$ binomial with parameters $n,z$, $P_K(z)=\E a_X(K)$.
+The coefficients $a_i(K)$ are nonincreasing in $i$ by log-concavity and $a_0=a_1=1$.
+Put
+\[
+ \epsilon=j^{-1/4}+(j/n)^{1/4},\qquad z_\pm=(1\pm\epsilon)j/n,
+\]
+and let $X_\pm$ have parameters $n,z_\pm$.
+Binomial tail bounds give
+\[
+ \Prob\{X_+<j\}+\Prob\{X_->j\}
+ \le 2e^{-c_0\epsilon^2j}=:\tau_n
+\]
+with an absolute $c_0>0$ for large $n$.
+For example, the centered log moment generating functions are bounded by $nz_\pm(e^t-1-t)\le 2jt^2$ for $|t|\le1/2$, so one can take $t=\pm\epsilon/4$.
+Monotonicity gives
+\[
+ P_K(z_+)-\tau_n\le a_j(K)\le\frac{P_K(z_-)}{1-\tau_n}.
+\]
+For the first inequality use $\E a_{X_+}(K)\le a_j(K)+\tau_n$.
+For the second use $\E a_{X_-}(K)\ge(1-\tau_n)a_j(K)$.
+
+By \eqref{eq:pointpoly}, $\log P_K(z_\pm)=-(b_K+o(1))j^2/n$ uniformly in $K$.
+Since $\epsilon^2j\ge\sqrt j$ and $\epsilon^2j/(j^2/n)\ge\sqrt{n/j}\to\infty$, the tail terms are negligible even relative to $P_K(z_\pm)$.
+As $j^2/n$ is bounded below in this range, taking logarithms proves \eqref{eq:univ}, completing the proof of Theorem~\ref{thm:univ}.
+
+Maximize the negative logarithm in \eqref{eq:univ} over $K$ and use \eqref{eq:betaK}. This gives $-\log d_{n,j}=(\beta+o(1))(j-1)/n$ and proves \eqref{eq:small}.
+Finally for any sequence $\theta_m\downarrow0$ choose increasing dimensions $n_m$ so large that $1/n_m\le\theta_m^2$ and
+$|d_{n_m,\lfloor n_m\theta_m\rfloor}-d(\theta_m)|\le\theta_m^2$ by Theorem~\ref{thm:intrinsic}.
+Applying \eqref{eq:small} along this subsequence and using $d(0)=1$ gives $d'(0+)=-\beta$.
+This completes the proof of Theorem~\ref{thm:small}.
+
+\subsection{Mixed volumes with the reflected body}
+
+\begin{corollary}\label{cor:mix}
+Let $K\subset\R^n$, $n\ge2$, have width two and define a random variable $I_K$ by
+\[
+ \Prob\{I_K=j\}=\frac{\binom nj}{2^n\kappa_n}V(K[j],(-K)[n-j]),
+ \qquad 0\le j\le n,
+\]
+where the brackets specify the multiplicities in the mixed volume.
+Then $\E I_K=n/2$ and
+\[
+ \sigma_K^2:=\operatorname{Var}I_K=\tfrac n4(1-2b_K),
+ \qquad
+ \lim_{n\to\infty}\min_K\frac{4\sigma_K^2}n=\tfrac12+\nu_* .
+\]
+For any sequence of such bodies, $(I_K-n/2)/\sigma_K$ converges in distribution to a standard Gaussian as $n\to\infty$.
+\end{corollary}
+
+\begin{proof}
+The weights sum to one by the volume formula for $K+(-K)=2B^n$ and they are symmetric by reflection.
+Putting $z=\tanh t$ in the mixed-volume expression for $P_K$ gives
+\[
+ \log\E e^{t(2I_K-n)}=n\log\cosh t+\log P_K(\tanh t)
+ =n(1/2-b_K)t^2+O(n|t|^3)
+\]
+by \eqref{eq:pointpoly}. The quadratic coefficient follows also directly from $c_2=-nb_K$ in every dimension $n\ge2$.
+This proves the variance formula, and \eqref{eq:betaK} gives the limiting minimum.
+In particular $\sigma_K^2$ is bounded below by a positive constant times $n$ for all sufficiently large $n$.
+At $t=u/(2\sigma_K)$, for every fixed real $u$ the log moment generating function tends to $u^2/2$. The continuity theorem for moment generating functions gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reflected}]
+Write $M_j=M_{n,j}(K)$.
+The ratio of the probability at $j$ for $I_K$ to that for a fair binomial variable of size $n$ is $M_j$.
+By Alexandrov--Fenchel and reflection, $M_j$ is log-concave and symmetric in $j,n-j$. It decreases weakly from the middle in either direction.
+
+Take any sequence of bodies for which $1-2b_K\to v$. Then $\gamma\le v\le1$.
+For any sequence with $x_{n,j}\to x\in\R$, we claim
+\begin{equation}\label{eq:ratio}
+ M_j\longrightarrow L_v(x):=v^{-1/2}\exp\big((1-1/v)x^2/2\big).
+\end{equation}
+By symmetry first take $x>0$.
+For any fixed interval of positive length in the rescaled variable, the ratio of the probabilities of that interval tends to the ratio of the centered Gaussian probabilities of variances $v$ and $1$, by Corollary~\ref{cor:mix} and the binomial central limit theorem.
+The finite ratio is a weighted average of $M_j$ over the interval.
+Take the two intervals $[x-2h,x-h]$ and $[x+h,x+2h]$ for $0<2h<x$.
+Their ratios bound the specified $M_j$ from above and below for all large $n$. Letting $h\downarrow0$ gives \eqref{eq:ratio}.
+For $x=0$, put $m=\lceil n/2\rceil$ and take integers $r$ with $2r/\sqrt n\to h>0$. For all large $n$,
+\[
+ M_{m+r}\le M_j\le M_m\le M_{m+r}^2/M_{m+2r}
+\]
+by symmetry, monotonicity and log-concavity. Let $n\to\infty$ and then $h\downarrow0$. This proves the claim also at zero.
+
+Every $v\in[\gamma,1]$ occurs as a limit. In fact take a maximizer $K$ of $b_K$ in each dimension.
+For $0\le t\le1$ the body $K_t=(1-t)B^n+tK$ has width two and $P_{K_t}(z)=P_K(tz)$.
+Thus $b_{K_t}=t^2b_K$. Use \eqref{eq:betaK} and take $t^2=(1-v)/(2\beta)$.
+It follows from \eqref{eq:ratio}, by taking subsequences of maximizers for the upper bound and using these bodies for the lower bound, that the limiting maximum at $x$ is $\max_{\gamma\le v\le1}L_v(x)$.
+Since $\partial_v\log L_v(x)=(x^2-v)/(2v^2)$, this is exactly $\Psi(x)$.
+
+Convergence is uniform on every bounded range of $x_{n,j}$ by the sequence statement and continuity of $\Psi$.
+Beyond $|x_{n,j}|=1$, monotonicity bounds the maximum above by the value at the nearest index on the same side just inside this range, which tends to one. The ball gives the matching lower bound for every index.
+\end{proof}
+
+\section{The orthant conjecture and the sharp integral inequality}\label{sec:question}
+
+The one-dimensional extremum and the single-parameter criterion below are due to Eriksson \cite[Proposition~8 and Corollary~9]{Er2}.
+The upper estimate in \eqref{bounds}, inserted into \eqref{Euclid}, recovers $0.89071158\ldots$ from \cite{ABNPR}.
+Indeed with $u=\sqrt{1-1/t}$ the square of the expression to be maximized becomes
+\[
+ \frac{(1+u)(1-2u^2)}{2(1-u)},\qquad 0\le u\le1/\sqrt2 .
+\]
+The derivative has the sign of $1-2u-2u^2+2u^3$, which has a unique zero in the interval.
+The one-dimensional example suggests the stronger inequality
+\begin{equation}\label{sharp}
+ \left((2\pi)^{-k/2}\int_{\R^k}e^{-(q+sH)^*(x)}\,dx\right)^{1/k}
+ \ge\frac{\sqrt{1+s}+\sqrt{1-s}}2 .
+\end{equation}
+For $H(z)=\sum_i z_i|z_i|/2$ equality holds.
+At each $0<s<1$, \eqref{sharp} for all $H$ as in Proposition~\ref{prop:odd} is equivalent to equality in the upper bound for $p((1+s)/(2s))$.
+Indeed \eqref{eq:oddcone} yields a further equivalent version of the question.
+Writing $h=\sqrt{(1-s)/(1+s)}$, it asks whether every self-dual cone in every dimension satisfies
+\begin{equation}\label{eq:sharpcone}
+ \mathcal W_C(h)\ge\left(\frac{1+h}{2}\right)^k
+ \qquad(C=C^+\subset\R^k).
+\end{equation}
+The right side is the generating polynomial of the orthant.
+The conjecture \eqref{eq:sharpcone} was stated in the working notes for
+Nazarov Problem N122 \cite[lines 61 and 93]{N122}.
+The equivalence here follows from the reduction to self-dual cones in
+Theorem~\ref{thm:cone} and the identification of $b$ with $p$.
+At $h=0$ the inequality follows from \cite{Rad}.
+Both polynomials have coefficient sum one, so a coefficientwise lower bound would force equality of every coefficient.
+For Schramm's limit the single parameter corresponding to the unique maximizing $u$ suffices, and equality of the limiting radius with this upper bound also forces equality at that parameter by attainment in \eqref{Euclid}.
+In view of \eqref{inverse}, validity of \eqref{sharp} for all parameters is equivalent to the identity
+\[
+ D(R)=\max_{1\le t\le R^2/2}\sqrt{R^2-2t}\,
+              \frac{1+\sqrt{1-1/t}}{2}\qquad(R>\sqrt2).
+\]
+Indeed the upper function is increasing and log-concave, so the supporting-slope proof of \eqref{inverse} applies to it as well.
+The estimates in Section~\ref{sec:rotation} leave a gap even in the second-order coefficient at $s=0$.
+Indeed \eqref{eq:sharpcone} throughout a neighborhood of $h=1$ would give $\operatorname{Var}(J)\ge k/4$, stronger than \eqref{eq:varself}.
+
+\section*{Acknowledgment}
+
+I asked that the choice of problem give priority to questions of sustained mathematical interest.
+I requested a separate review of the proofs and a comparison with the strongest available results, including the working notes accompanying earlier manuscripts.
+
+Astra, an AI assistant from OpenAI, selected the constant-width and illumination problems, developed the arguments and drafted the paper.
+In reviewing the proofs, Astra identified the earlier results of Eriksson and the formulation of the orthant conjecture in the N122 notes, developed the Hessian estimate and the variance bounds, and connected them to intrinsic volumes of sublinear degree. Astra also refined the interpolation and finite-dimensional estimates, proved the mixed-volume results and checked the numerical bounds.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{6bp}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{ABNPR}
+A. Arman, A. Bondarenko, F. Nazarov, A. Prymak and D. Radchenko,
+Small volume bodies of constant width,
+\emph{Int. Math. Res. Not. IMRN} 2025 (2025), no.~4, \href{https://doi.org/10.1093/imrn/rnaf020}{rnaf020}.
+\arxiv{2405.18501}.
+
+\bibitem{BLvar}
+H. J. Brascamp and E. H. Lieb,
+On extensions of the Brunn--Minkowski and Prékopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation,
+\href{https://doi.org/10.1016/0022-1236(76)90004-5}{\emph{J. Funct. Anal.} 22 (1976), 366--389}.
+
+\bibitem{Ehr}
+A. Ehrhard, Symétrisation dans l'espace de Gauss,
+\emph{Math. Scand.} 53 (1983), 281--301.
+\href{https://doi.org/10.7146/math.scand.a-12035}{doi:10.7146/math.scand.a-12035}.
+
+\bibitem{Eri}
+L. Eriksson, A volume lower bound for bodies of constant width in high dimensions,
+preprint (23 December 2026),
+\href{https://airr.science/papers/ARR-2026-7M1JYH0T5R8V1BC2/}{AIRR ARR-2026-7M1JYH0T5R8V1BC2},
+\href{https://doi.org/10.5281/zenodo.25660770}{doi:10.5281/zenodo.25660770}.
+
+\bibitem{Er2}
+L. Eriksson, The limit of minimum effective radii for bodies of constant width,
+working paper, version~1 (26 December 2026),
+\href{https://airr.science/papers/ARR-2026-6ZP38XJ71V8SEVX8/ARR-2026-6ZP38XJ71V8SEVX8-v1.pdf}{AIRR ARR-2026-6ZP38XJ71V8SEVX8}.
+
+\bibitem{HPS}
+A. Hall, A. Prymak and C. Sujsuntinukul,
+Exponential bounds for the spherical Blaschke--Lebesgue problem,
+preprint (2026), \arxiv{2606.30960v2}.
+
+\bibitem{HW}
+H. Han and D. Wu,
+Constant diameter and constant width of spherical convex bodies,
+\href{https://doi.org/10.1007/s00010-020-00740-3}{\emph{Aequationes Math.} 95 (2021), 167--174}.
+\arxiv{1905.09098}.
+
+\bibitem{Iva}
+P. Ivanisvili (curator),
+\href{https://github.com/paatai/nazarov-problems/blob/707e85bf90573c06d81d9ef7c9feb257b1cc33f6/paper/constant-width-minimal-volume/main.pdf}{The smallest volume of bodies of constant width in high dimensions},
+manuscript dated 22 December 2026, Nazarov Problems, N122.
+
+\bibitem{Kab}
+Z. Kabluchko,
+Central limit theorems for conic intrinsic volumes and Wiener chaos analysis of convex cones,
+preprint (2026), \arxiv{2611.39126v1}.
+
+\bibitem{KabCirc}
+Z. Kabluchko,
+Extremal properties of circular cones,
+preprint (2026), \arxiv{2612.27645v1}.
+
+\bibitem{Kol}
+A. Kolpakov, Borsuk partitions, diameter chords and images of projective spaces,
+preprint, version~3 (26 December 2026),
+\href{https://hexagonmath.org/2612.08201v3}{Hexagon 2612.08201v3}.
+
+\bibitem{Las}
+M. Lassak, Complete spherical convex bodies,
+\href{https://doi.org/10.1007/s00022-020-00547-2}{\emph{J. Geom.} 111 (2020), no.~2, Paper No.~35}.
+\arxiv{2004.10110}.
+
+\bibitem{MT}
+M. B. McCoy and J. A. Tropp,
+From Steiner formulas for cones to concentration of intrinsic volumes,
+\href{https://doi.org/10.1007/s00454-014-9595-4}{\emph{Discrete Comput. Geom.} 51 (2014), 926--963}.
+\arxiv{1308.5265}.
+
+\bibitem{N122}
+P. Ivanisvili (curator),
+\href{https://github.com/paatai/nazarov-problems/blob/57ef9bd7f276a213618235e6f058e9435a0f9268/targets/constant-width-minimal/SKETCH.md}{N122, bodies of constant width of small volume: sketch of ideas},
+Nazarov Problems, working notes (22 December 2026),
+\href{https://github.com/paatai/nazarov-problems/blob/57ef9bd7f276a213618235e6f058e9435a0f9268/targets/constant-width-minimal/SKETCH.md\#L61}{line 61} and
+\href{https://github.com/paatai/nazarov-problems/blob/57ef9bd7f276a213618235e6f058e9435a0f9268/targets/constant-width-minimal/SKETCH.md\#L93}{line 93}.
+
+\bibitem{Pre}
+A. Prékopa, On logarithmic concave measures and functions,
+\emph{Acta Sci. Math. (Szeged)} 34 (1973), 335--343.
+
+\bibitem{Pry}
+\href{https://prymak.net/aiomn/2610-02v1.pdf}{\emph{An improved upper bound for Borsuk's partition question}},
+AI-originated mathematical notes, curated by A. Prymak, version 2610-02v1
+(6 October 2026).
+
+\bibitem{Pul}
+A. R. Pullagurla,
+Exponential rate for spherical polars and constant-width illumination,
+preprint, version~1 (2 December 2026),
+\href{https://doi.org/10.5281/zenodo.24733815}{doi:10.5281/zenodo.24733815}.
+
+\bibitem{Rad}
+D. Radchenko, The solid angle of a self-dual cone,
+preprint (2026), \href{https://hexagonmath.org/2612.02091v1}{Hexagon 2612.02091v1}.
+
+\bibitem{Schneider}
+R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory},
+2nd expanded ed., Encyclopedia of Mathematics and its Applications, vol.~151,
+Cambridge University Press, Cambridge, 2014.
+
+\bibitem{Sch}
+O. Schramm, On the volume of sets having constant width,
+\emph{Israel J. Math.} 63 (1988), 178--182.
+\href{https://doi.org/10.1007/BF02765037}{doi:10.1007/BF02765037}.
+
+\bibitem{Ill}
+O. Schramm, Illuminating sets of constant width,
+\emph{Mathematika} 35 (1988), 180--189.
+\href{https://doi.org/10.1112/S0025579300015175}{doi:10.1112/S0025579300015175}.
+\end{thebibliography}
+\end{document}

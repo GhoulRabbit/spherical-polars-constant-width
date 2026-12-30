@@ -1,0 +1,24 @@
+Hessian contractions: PASS (integer tensors in dimensions 1 to 5)
+Intrinsic-volume variance constants: PASS (exact arithmetic)
+Radial estimate: PASS (1420 rational tests including zero projection)
+Sublinear degrees and reflected-body laws: PASS (4 exact smooth examples)
+Volume and illumination: PASS (exact 270th-power inequalities)
+Radius lower expression at s=6831/10000: 0.863288400975197
+Polar lower expression at t=2: 0.849321178099182
+Illumination upper base: 1.177410885052982
+General volume factor at R=2: 0.804019035475359
+Sharper volume factor at R=2: 0.831871796959065
+Eriksson (21) at t=1.242: 0.856078524621136
+Degree-18 polynomial: PASS (exact coefficients and Bernstein sign test)
+Integrated exponent and quadratic coefficient: PASS (rational identities)
+Rotation root and logarithmic derivative: PASS (414 rational tests)
+Orthant support at zero and upward mesh: PASS (1212 rational mesh tests)
+Spectral endpoints: PASS (75 rational tests)
+Finite comparison: PASS, B(2/5) = 1217/1997632
+Upper bound on the logarithmic derivative at t0: -0.000023762669
+Off-diagonal spectral laws: PASS (36 exact tests)
+Gamma integral: PASS (80 cases), max endpoint relative error 7.3e-14
+Smallest margin for the general bound at R=2 on tested dimensions: 4.3853e-05
+Coupled rotation s=0.333333: PASS, discrepancy 7.9e-13
+Coupled rotation s=0.683100: PASS, discrepancy 1.9e-12
+Coupled rotation s=0.940000: PASS, discrepancy 3.1e-12
