@@ -41,11 +41,13 @@ Spherical polars and the volume of\\
 bodies of constant width\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 31 December 2026
+\vspace{3pt}Version 2.0, 31 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-We raise the lower bound for the limiting minimum volume radius in Schramm's Problem~2 from $0.85607$ to $0.86328840$ for bodies of width two. We also lower the upper bound for the exponential base of constant-width illumination from $1.18468$ to $1.17741089$.
+We raise the lower bound for the limiting minimum volume radius in Schramm's Problem~2 from $0.85607$ to $0.86328840$ for bodies of width two. In the spherical Blaschke--Lebesgue problem we compute the first variation of the minimum volume at width $\pi/2$ in each ambient dimension $n\ge3$. This width is a strict local minimum precisely for $n\ge7$.
+We locate the unique maximum of the limiting minimum volume radius on the acute interval. When normalized by the volume of a cap of the same width, the limiting radius has its unique minimum at $\pi/2$.
+We also lower the upper bound for the exponential base of constant-width illumination from $1.18468$ to $1.17741089$.
 We show that the minimum solid angles of spherical polars and the minimum volumes of intersections of equal Euclidean balls with centers of bounded diameter determine each other on the exponential scale.
 Both are governed by the conic intrinsic volumes of self-dual cones.
 We construct a self-dual cone from a product of convex potentials by adding one coordinate. The converse construction places all cap centers on one latitude.
@@ -201,7 +203,19 @@ Our comparison in \eqref{illum} concerns illumination.
 For spherical volume, Hall, Prymak and Sujsuntinukul \cite[Theorem~1.1]{HPS} proved exponential bounds at every fixed width, including the obtuse-width upper bound in \eqref{bounds} after normalization.
 Existence of the corresponding width limits follows from \cite[Theorem~1.4]{Iva}.
 Radchenko's inequality for self-dual cones \cite{Rad} gives $P_n(0,0)=2^{-n}$, hence $p(1)=1/2$.
-Only statements using this endpoint value require his theorem.
+For the behavior near the endpoint we use his two-cone Gaussian comparison.
+Sections~\ref{sec:boundary} and~\ref{sec:shape} prove that
+$P(c,0)-1/2$ and $P(c,c)-1/2$ both have order $\sqrt c$ as $c\downarrow0$, whereas their difference has order $c^{3/4}$.
+In particular a right angle gives a strict local minimum of the limiting spherical volume radius.
+The unnormalized radius has exactly one acute maximum. After normalization by spherical caps, the two branches are strictly increasing and strictly concave as functions of $|\cos w|$. We prove uniform convergence over all spherical widths and localize finite-dimensional minimizing widths within $O((\log n)^2/n^2)$ of this angle.
+At each fixed $n\ge3$, Section~\ref{sec:fixed} gives the first variation
+\[
+ 2^n P_n(c,a)=1+n\left(\frac{n-1}{\pi}c-
+ \frac{2\Gamma(n/2)}{\sqrt\pi\,\Gamma((n-1)/2)}a\right)+o(c+a).
+\]
+Thus a small decrease in width from $\pi/2$ increases the minimum volume precisely when $n\ge7$.
+The explicit width $\arccos(1/256)$ already gives a larger minimum in all ambient dimensions at least $1250$.
+For the relative effective radius the strict local minimum holds in every $n\ge3$.
 The working notes for Nazarov Problem N122 \cite[lines 61 and 93]{N122} conjecture that, among self-dual cones of each fixed dimension, the orthant minimizes the generating polynomial of the conic intrinsic volumes at every argument in $[0,1]$.
 By \eqref{maincone} and continuity, this is equivalent to equality in the upper bound of \eqref{bounds} for every $t>1$.
 Section~\ref{sec:question} relates the conjecture at a single argument to Schramm's limit.
@@ -2288,6 +2302,443 @@ Convergence is uniform on every bounded range of $x_{n,j}$ by the sequence state
 Beyond $|x_{n,j}|=1$, monotonicity bounds the maximum above by the value at the nearest index on the same side just inside this range, which tends to one. The ball gives the matching lower bound for every index.
 \end{proof}
 
+\section{The right-angle transition}\label{sec:boundary}
+
+Write $p_v=P(v,0)=p(1/(1-v))$ for $0\le v<1$, set $p_1=1$ and put $w(h)=p_{h^2}$ for $0\le h<1$.
+At $h=0$ the solid-angle theorem of Radchenko gives $w(0)=1/2$.
+The orthant gives $2w(h)\le 1+h$. 
+We obtain a lower bound of the same order in $h$.
+The order matters for both spherical and Euclidean intersections near the thresholds in Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:pairnoise}
+Let $C$ be a closed convex cone in $\R^k$ containing its positive dual, and let $\omega=\gamma_k(C)$ be its standard Gaussian measure.
+For $0<h<1$, $0<d<1$ and $z>0$, put
+\[
+ \theta=\arccos\frac{1-h^2}{1-h^2+dzh^2}.
+\]
+Then
+\begin{align}
+ \left(\E e^{-(h^{-2}-1)\dist(G,C)^2/2}\right)^{1/k}
+ \ \ge\ 
+ \frac{(2\omega^{1/k})^d}{2(1-\theta/\pi)^{1-d}}
+ \frac{z^{(1-d)/2}}{\big((1+(1-d)z)/(2-d)\big)^{(2-d)/2}},
+ \label{eq:largedual}
+\end{align}
+where $G$ is standard Gaussian in $\R^k$.
+In particular, as $h\downarrow0$,
+\begin{equation}\label{eq:boundaryw}
+ 1+\alpha h+O(h^2)\ \le\ 2w(h)\ \le\ 1+h,\qquad
+ \alpha=\frac{2\sqrt{2}}{3\sqrt{3}\,\pi}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The inclusion $C^+\subset C$ gives $C$ full dimension, since a proper linear span would force $C$ to contain its orthogonal complement.
+Write $\lambda=h^{-2}-1$, $\tau^2=d/\lambda$, and
+\[
+ q(x)=\Prob\{x+\tau G\in C\}.
+\]
+A supporting half-space at the projection of $x$ onto $C$ gives
+$q(x)\le e^{-\dist(x,C)^2/(2\tau^2)}$ for $x\notin C$ by the Gaussian tail bound.
+The inequality also holds on $C$. Thus $q(x)^d\le e^{-\lambda \dist(x,C)^2/2}$.
+
+For $b>0$ let $\varphi_b$ be the density of the centered Gaussian with precision $bI$.
+Since $C$ is a cone, $\int q\varphi_b=\omega$ for all $b$.
+To evaluate $\int q^2\varphi_z$, use two independent copies of the noise and the same center. The resulting pair has coordinate correlation $1/(1+z\tau^2)=\cos\theta$ after rescaling.
+Radchenko's monotonicity formula \cite[eq.~(2)]{Rad}, between $\theta$ and $\pi/2$, gives
+\[
+ \int q^2\varphi_z\le \omega^2\,[2(1-\theta/\pi)]^k.
+\]
+The common center thus controls the second moment independently of the shape of $C$.
+
+Put $a=1/(2-d)$, $b=1-a$ and $r=a+bz$.
+Since $ad+2b=1$ and $\varphi_1^a\varphi_z^b=(z^b/r)^{k/2}\varphi_r$, H\"older's inequality gives
+\[
+ \omega(z^b/r)^{k/2}
+ \le\left(\int q^d\varphi_1\right)^a
+     \left(\int q^2\varphi_z\right)^b.
+\]
+Substitution gives \eqref{eq:largedual}.
+For self-dual $C$, the left side is $\mathcal W_C(h)^{1/k}$ by the conic Steiner formula.
+Use $\omega\ge 2^{-k}$, take $z=1$ and observe that
+$\theta=\sqrt{2d}\,h+O(h^3)$.
+The coefficient $(1-d)\sqrt{2d}/\pi$ is largest at $d=1/3$.
+Taking the infimum over self-dual cones proves \eqref{eq:boundaryw}.
+\end{proof}
+
+The same proof gives a bound on two distinct cones. If $C^+\subset D$ and $\gamma_k(C)\gamma_k(D)>0$, use $q_C q_D$ in the second moment and $(q_C q_D)^{1/2}$ in the first moment.
+Since $\int(q_Cq_D)^{1/2}\varphi_r\ge\gamma_k(C\cap D)$, the argument yields
+\[
+ \left(\E e^{-\lambda(\dist(G,C)^2+\dist(G,D)^2)/4}\right)^{1/k}
+ \ge
+ \frac{\gamma_k(C\cap D)^{(2-d)/k}}{
+ (\gamma_k(C)\gamma_k(D))^{(1-d)/k}}
+ \left(\frac{\sqrt z}{2(1-\theta/\pi)}\right)^{1-d}
+ r^{-(2-d)/2}.
+\]
+
+\begin{corollary}\label{cor:boundaryprofiles}
+As $c\downarrow0$, the two limiting minimum solid-angle radii for constant widths immediately above and below $\pi/2$ satisfy
+\begin{align}
+ 2P(c,0)-1&=\Theta(\sqrt c),&
+ P(c,0)-P(c,c)&=\Theta(c^{3/4}).
+ \label{eq:acutegap}
+\end{align}
+For $\delta=R^2-2\downarrow0$ the Euclidean profile satisfies
+\[
+ \frac{\alpha^2}4\,\delta+O(\delta^2)
+ \le \frac{2D(R)}{\sqrt\delta}-1
+ \le \frac14\,\delta+O(\delta^2).
+\]
+\end{corollary}
+
+\begin{proof}
+Since $p_c=w(\sqrt c)$, the first assertion follows from \eqref{eq:boundaryw}.
+For $0\le a<\sqrt c$, the change of variables $t=1/(1-v)$ in \eqref{transfer} gives
+\begin{equation}\label{eq:boundarytransfer}
+ P(c,a)=\max_{0\le v\le(c-a^2)/(1-a^2)}
+ p_v\sqrt{1-\frac{a^2(1-v)}{c-v}},
+\end{equation}
+with the convention that the square root is one for $a=0$.
+By concavity of $\log p$ in $t$ and the upper bound $2p_c\le1+\sqrt c$,
+\[
+ 0\le \log(p_c/p_v)
+ \le \frac{c-v}{c(1-v)}\log(2p_c)
+ \le \frac{c-v}{\sqrt c(1-v)} \qquad(0\le v<c).
+\]
+Take $v=c-c^{5/4}$ and $a=c$. Both the loss in the logarithm and the loss in the square root are $O(c^{3/4})$, giving the upper bound in \eqref{eq:acutegap}.
+For the converse, fix $L>\alpha^{-2}$. By \eqref{eq:boundaryw},
+$\log p_{Lc}-\log p_c\ge b\sqrt c$ for all sufficiently small $c$ and some $b>0$.
+Comparing the slopes of $\log p$ on successive intervals in $t$ gives
+\[
+ \log(p_c/p_v)\ge b'\frac{c-v}{\sqrt c}
+ \qquad (0\le v<c)
+\]
+with a constant $b'>0$.
+In \eqref{eq:boundarytransfer} with $a=c$ the logarithm of the loss from the square root is at least $c^2/(4(c-v))$ for $c\le1/2$.
+The sum of these two losses is bounded below by a positive multiple of $c^{3/4}$ by the arithmetic-geometric mean inequality. Since both radii tend to $1/2$, this gives the matching lower bound in \eqref{eq:acutegap}.
+
+For the Euclidean profile, \eqref{profile} gives
+\[
+ \frac{2D(R)}{\sqrt\delta}
+ =\max_{0\le h\le\sqrt{\delta/(2+\delta)}}
+ 2w(h)\sqrt{1-\frac{2h^2}{\delta(1-h^2)}}.
+\]
+Using $2w(h)\le1+h$ and $\sqrt{1-x}\le1-x/2$ bounds this by
+$1+\max_{h\ge0}(h-h^2/\delta)=1+\delta/4$.
+Taking $h=\alpha\delta/2$ and using \eqref{eq:boundaryw} proves the lower bound.
+\end{proof}
+
+\begin{corollary}\label{cor:height}
+For $0<c<1$, there is a unique $a_*(c)\in(0,\sqrt c)$ for which $P(c,a_*)=1/2$.
+As $c\downarrow0$,
+\[
+ \frac{4\alpha}{3\sqrt3}
+ \le \liminf_{c\downarrow0}\frac{a_*(c)^2}{c^{3/2}}
+ \le \limsup_{c\downarrow0}\frac{a_*(c)^2}{c^{3/2}}
+ \le \frac{4}{3\sqrt3}.
+\]
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:boundarytransfer}, the exact threshold is
+\[
+ a_*(c)^2=\max_{0\le v\le c}\frac{c-v}{1-v}
+ \left(1-\frac{1}{4p_v^2}\right).
+\]
+Indeed the maximum is strictly between zero and $c$, since $p_v>1/2$ for $v>0$ by Theorem~\ref{thm:pairnoise}.
+The maximum is attained in the interior, and solving for $a^2$ in \eqref{eq:boundarytransfer} gives the claimed strict inequalities on both sides of the threshold.
+Uniformly on $0\le v\le c$ the parenthesis is at most $2\sqrt v$ and at least $2\alpha\sqrt v-O(v)$.
+Maximizing $(c-v)\sqrt v$ at $v=c/3$ proves the result.
+\end{proof}
+
+\section{The dependence of spherical volume on width}\label{sec:shape}
+
+For $0<w<\pi$, let $S(w)=\lim_n s_n(w)^{1/n}$.
+Its normalization $\Sigma(w)=S(w)/\sin(w/2)$ gives the limiting relative effective radius in the spherical Blaschke--Lebesgue problem of Hall, Prymak and Sujsuntinukul \cite{HPS}.
+The two normalizations have different monotonicity properties.
+In particular, decreasing the width a little from a right angle increases the minimum spherical volume in sufficiently high dimension.
+
+\begin{lemma}\label{lem:firey}
+The function $R(v)=p_v^2$ is concave on $[0,1]$, with $p_1=1$.
+\end{lemma}
+
+\begin{proof}
+For a self-dual cone $C\subset\R^k$ and $v>0$, put
+\[
+ K_v=\{x:|\Pi_C x|^2+v^{-1}|\Pi_C(-x)|^2\le 1\}.
+\]
+These sets are convex by the squared-distance representation for $0<v\le 1$ and by reflection and scaling for $v>1$. They have support functions and volumes
+\[
+ h_{K_v}(y)^2=|\Pi_C y|^2+v|\Pi_C(-y)|^2,\qquad
+ |K_v|/\kappa_k=\mathcal W_C(\sqrt v).
+\]
+For the first identity, decompose both $x$ and $y$ by Moreau's formula, discard the two nonpositive cross terms and apply Cauchy--Schwarz. Equality is attained by scaling $\Pi_C y-v\Pi_C(-y)$ to the boundary for $y\ne0$.
+The second follows by radial integration and the conic Steiner formula.
+At $v=0$ the same statements hold with $K_0=C\cap B^k$.
+
+For $0<\lambda<1$, $b,d\ge0$, and $r,s\ge0$ with $r^2+s^2=1$, the support functions give
+\[
+ r\sqrt{1-\lambda}\,K_b+s\sqrt\lambda\,K_d
+ \subset K_{(1-\lambda)b+\lambda d}.
+\]
+The Brunn--Minkowski inequality followed by optimization over $r,s$ proves concavity of $|K_v|^{2/k}$, the quadratic case of the Firey inequality.
+An infimum of concave functions is concave, so \eqref{maincone} proves the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:normalizedshape}
+Write $A(c)=\Sigma(\arccos c)$ and $B(c)=\Sigma(\pi-\arccos c)$ for $0\le c<1$.
+Both functions are strictly increasing and strictly concave. They satisfy
+\[
+ A(0)=B(0)=1/\sqrt2,\qquad A(c)<B(c)\quad(0<c<1),
+ \qquad A(1-)=r_\infty,\quad B(1-)=1.
+\]
+In particular the relative effective radius has its unique minimum at a right angle.
+\end{theorem}
+
+\begin{proof}
+First, $\log p$ increases strictly: it is concave and nondecreasing, tends to zero and is strictly negative at every finite $t$.
+In particular $R$ is strictly increasing.
+The transfer formula \eqref{eq:boundarytransfer} gives
+\[
+ A(c)=\max_{0\le v\le c/(1+c)}\sqrt{2R(v)L(c,v)},
+ \qquad L(c,v)=1-\frac{cv}{c-v},\qquad
+ B(c)=\sqrt{\frac{2R(c)}{1+c}}.
+\]
+At $c=0$ take $L(0,0)=1$. The maximum for $A(c)$ occurs at an interior point for $c>0$, since \eqref{eq:boundaryw} gives a gain of order $\sqrt v$ near $v=0$ and the other endpoint gives zero.
+The function $L$ increases strictly with $c$ for $v>0$ and decreases strictly with $v$. It is jointly concave, since $cv/(c-v)=v+v^2/(c-v)$.
+The geometric mean on two nonnegative coordinates is concave and increasing, so interpolation between maximizing pairs proves concavity of $A$.
+For strictness, equality at two distinct points of the joint domain with $v>0$ would require proportional pairs $(c,v)$ by the equality case for $v^2/(c-v)$.
+Along such a ray $R$ increases strictly and $L$ decreases strictly, making equality in the geometric mean impossible. This also proves uniqueness of the maximizing $v$ at fixed $c>0$.
+Continuity extends concavity to $c=0$, and strictness on the open interval rules out every linear segment reaching the endpoint.
+Strict increase follows by testing the same positive $v$ at a larger $c$.
+Taking $c\uparrow1$ in \eqref{small} gives \eqref{Euclid}, by continuity of the maximization with the factor extended by zero.
+
+On the obtuse interval, let $0\le c<d<1$ and $\lambda=(d-c)/(1-c)$.
+The orthant gives $2R(c)/(1+c)\le(1+\sqrt c)^2/(2(1+c))<1=R(1)$.
+Concavity therefore yields
+\[
+ R(d)\ge(1-\lambda)R(c)+\lambda
+ >(1-\lambda)R(c)+\frac{2\lambda R(c)}{1+c}
+ =\frac{1+d}{1+c}R(c).
+\]
+Thus $B$ increases strictly and tends to one.
+For strict concavity, write $R(v)=(1+v)B(v)^2/2$.
+At an interior convex combination of $v_1<v_2$, concavity of $R$ gives a lower bound on $B^2$ by the weighted mean of $B(v_i)^2$ with weights multiplied by $1+v_i$ and renormalized.
+This strictly increases their mean relative to the original weights, since $B$ increases.
+Taking square roots proves strict concavity.
+
+Finally $(1+v)L(c,v)=1-(1+c)v^2/(c-v)<1$ for $v>0$.
+Using the positive maximizer in $A(c)$ and the strict increase of $B$ now proves $A(c)<B(c)$.
+\end{proof}
+
+\begin{theorem}\label{thm:unimodal}
+There is a unique $w_0\in(0,\pi/2)$ such that $S$ is strictly increasing on $(0,w_0]$, strictly decreasing on $[w_0,\pi/2]$, and strictly increasing on $[\pi/2,\pi)$.
+The acute maximum satisfies
+\begin{equation}\label{eq:peak}
+ S(w_0)=\max_{1\le t\le2} \frac{2-t}{t}\,p(t),\qquad
+ \cos w_0=2(1-1/t_0),
+\end{equation}
+where $t_0$ is the unique maximizer.
+For every $n\ge1250$,
+\[
+ s_n(\arccos(1/256))>s_n(\pi/2)=2^{-n}.
+\]
+\end{theorem}
+
+\begin{proof}
+The function $S(\arccos c)=\sqrt{(1-c)/2}\,A(c)$ is strictly log-concave on $[0,1)$.
+It vanishes in the limit at one, and exceeds its value at zero for small positive $c$ by \eqref{eq:acutegap} and \eqref{eq:boundaryw}. This proves both acute monotonicity assertions.
+On the obtuse interval use the strict increase of $p_c$.
+To locate the peak, maximize \eqref{eq:boundarytransfer} for $a=c$ over both $c$ and $v$.
+At each fixed $0<v<1/2$, minimizing $c^2/(c-v)$ over $v/(1-v)\le c<1$ gives $c=2v$.
+The resulting value is $(1-2v)p_v$, which gives \eqref{eq:peak} on writing $t=1/(1-v)$.
+
+For the finite-dimensional comparison use $v=1/512$, $c=2v$, $d=1/3$ and $z=1$ in \eqref{eq:largedual} and \eqref{eq:boundarytransfer}. Here $\cos\theta=1533/1534$, whence $\theta\ge1/\sqrt{767}$. Thus
+\[
+ 2P(c,c)\ge\frac{255}{256}\left(1-\frac{7}{22\sqrt{767}}\right)^{-2/3}
+ >\frac{803}{800}.
+\]
+The last inequality follows by cubing and using $\sqrt{767}<111/4$.
+Set $x=\sqrt{2n\log(1600/803)}$, so $\sqrt n<x<(59/50)\sqrt n$, using $\log 2<0.695$.
+An integration by parts gives
+$\CDF(-x)\ge (2\pi)^{-1/2}e^{-x^2/2}x/(1+x^2)$.
+For $n\ge1250$ we have $\sqrt{2\pi}(59/50+1/n)<3$. Hence \eqref{cdfFinite} gives
+\[
+ s_n(\arccos(1/256))
+ \ge \CDF(-x)>\frac{(803/1600)^n}{3\sqrt n}>2^{-n}.
+\]
+For the last inequality, $(803/800)^n/\sqrt n$ increases for $n\ge1250$ and exceeds three at $1250$, as follows by squaring and clearing denominators.
+\end{proof}
+
+\begin{theorem}\label{thm:uniformshape}
+Let $B_n(w)$ denote the probability measure of a cap of angular radius $w/2$ on $\sph^{n-1}$. Then
+\[
+ \lim_{n\to\infty}\sup_{0<w<\pi}
+ \left|\left(\frac{s_n(w)}{B_n(w)}\right)^{1/n}-\Sigma(w)\right|=0.
+\]
+In particular the infimum of the relative effective radius over all widths tends to $1/\sqrt2$.
+Uniformly for widths satisfying
+$s_n(w)/B_n(w)\le s_n(\pi/2)/B_n(\pi/2)$,
+\[
+ |w-\pi/2|=O\big((\log n)^2/n^2\big).
+\]
+Any sequence of asymptotically maximizing acute widths for $s_n(w)^{1/n}$ tends to $w_0$.
+\end{theorem}
+
+\begin{proof}
+It suffices for uniform convergence to take an arbitrary sequence of widths converging to a point in $[0,\pi]$. For a limit in $(0,\pi/2)$ write $c$ for the limiting cosine. For sufficiently small fixed $\eps>0$ the minimum volume is eventually between
+$P_n(c-\eps,c+\eps)$ and $P_n(c+\eps,c-\eps)$, by monotonicity in the two arguments.
+Take roots, pass to the limit and let $\eps\downarrow0$, using continuity in \eqref{transfer}.
+On the open obtuse interval the same argument uses only the first parameter.
+At $\pi/2$ the upper bound follows from $P_n(\eps,0)$, and the lower bound follows from \eqref{cdfFinite} and the continuity of $S$ there.
+At $\pi$ monotonicity of $P_n(c,0)$ and $p_c\to1$ give the result by squeezing.
+On widths bounded away from zero the cap normalization passes to the limit by monotonicity and the cap formula
+\begin{equation}\label{eq:capmass}
+ B_n(w)=\frac{\int_0^{\sin(w/2)}r^{n-2}(1-r^2)^{-1/2}\,dr}
+ {2\int_0^1 r^{n-2}(1-r^2)^{-1/2}\,dr}.
+\end{equation}
+
+At width zero the cap measure can decay faster than exponentially. Use the finite-dimensional chart comparisons \eqref{chartlow} and \eqref{charthigh} with $m=n-1$ in place of $n$, $R=2$ and $s=\sin(w/2)$. In that notation $c_s=a_s=\cos w$, $M\to1$ and $\delta,\eta\to0$ as $w\downarrow0$.
+The cap projects to the ball $sB^m$ with graph area element between $1$ and $(1-s^2)^{-1/2}$. Thus
+\[
+ \sqrt{1-s^2}\,((1-\delta) r_m)^m
+ \le\frac{s_n(w)}{B_n(w)}
+ \le M\left(\frac{1+\eta}{M}r_m\right)^m.
+\]
+Both bounds tend to $r_\infty$ after taking $n$th roots for every sequence $w\to0$.
+This proves uniform convergence. The unnormalized roots also converge uniformly, since the cap roots converge uniformly by monotonicity and continuity of their limit, including at zero by squeezing.
+The assertion about maximizing widths now follows by the unique maximum on the closed acute interval, with the limiting value zero at width zero.
+
+Finally, uniform convergence and the strict minimum of $\Sigma$ force every width satisfying the comparison to tend to $\pi/2$.
+In a fixed neighborhood of $\pi/2$, \eqref{eq:capmass} and Stirling's formula give $B_n(w)$ between constant multiples of $\sin(w/2)^n/\sqrt n$, uniformly in $w$.
+By \eqref{cdfFinite} and the normal tail lower bound, $s_n(w)\ge b S(w)^n/\sqrt n$ for an absolute $b>0$ on that neighborhood.
+Thus $\Sigma(w)^n\le O(\sqrt n)\,2^{-n/2}$.
+By \eqref{eq:acutegap} and \eqref{eq:boundaryw},
+$\log(\sqrt2\,\Sigma(w))\ge b'\sqrt{|w-\pi/2|}$ there after possibly shrinking the neighborhood, for some $b'>0$. This proves the localization.
+\end{proof}
+
+\section{First variations at a right angle in each dimension}\label{sec:fixed}
+
+The limiting spherical radii have a square-root singularity at a right angle. At fixed dimension the variation is linear and its sign on the acute side changes at ambient dimension seven.
+For $n=3$, the spherical volume itself is known on both sides from the extremizers on $\sph^2$ recalled in \cite[p.~2]{HPS}. Throughout, $n$ denotes ambient dimension, one more than the dimension of the sphere.
+We give the two-parameter form, since it separates the effect of moving the centers from that of moving the cap boundaries.
+
+\begin{theorem}\label{thm:fixed}
+Fix $n\ge3$, and put
+\[
+ b_n=\frac{2\Gamma(n/2)}{\sqrt\pi\,\Gamma((n-1)/2)}.
+\]
+As $(c,a)\to(0,0)$ in the domain of \eqref{P},
+\begin{equation}\label{eq:fixed}
+ 2^n P_n(c,a)
+ =1+n\left(\frac{n-1}{\pi}c-b_n a\right)+o(c+a).
+\end{equation}
+In particular $s_n$ has a strict local minimum at $\pi/2$ precisely for $n\ge7$.
+For $3\le n\le6$ and all sufficiently small $c>0$,
+\[
+ s_n(\arccos c)<2^{-n}<s_n(\pi-\arccos c).
+\]
+After division by the measure of a cap of the same width, $\pi/2$ is a strict local minimum in every ambient dimension $n\ge3$.
+\end{theorem}
+
+The example for the upper bound consists of $n$ unit vectors whose inner products equal $c$ for every pair of distinct vectors.
+For the lower bound, compactness and the equality case in Radchenko's theorem identify the limiting polar of an extremizing sequence.
+The centers of that sequence can still accumulate along every face of the orthant.
+We change the centers near each coordinate axis and move the remaining centers in a direction that keeps all pairwise inner products nonnegative.
+Only the changes near the coordinate axes contribute to first order.
+
+\begin{proof}
+Let $\mathbf 1=(1,\ldots,1)$, $e=\mathbf 1/\sqrt n$ and let $e_i$ be the coordinate vectors.
+Write $\gamma_n$ for standard Gaussian measure and $\varphi_n$ for its density.
+We first record a comparison for two moving systems of inequalities.
+Suppose nonempty compact center sets $A_j\subset\sph^{n-1}$ converge in Hausdorff distance to a set $A$ contained in the nonnegative orthant and containing every $e_i$.
+Take $c_j,a_j\ge0$, $\eps_j=c_j+a_j\downarrow0$, and a fixed real number $\rho$.
+Consider the two systems
+\begin{equation}\label{eq:syst}
+ \ip ux\ge a_j |x|,\qquad
+ \ip{u+c_j r_j(u)}x\ge0 \qquad (u\in A_j).
+\end{equation}
+Assume the perturbation vectors are uniformly bounded, and that
+$r_j(u_j)\to-\rho(\mathbf 1-e_i)$ whenever $u_j\in A_j$ tends to $e_i$, also along subsequences.
+Let $M_j$ and $N_j$ be the respective Gaussian measures of the solution sets.
+Then
+\begin{equation}\label{eq:moving}
+ 2^n(M_j-N_j)
+ =n\left(\frac{2\rho(n-1)}{\pi}c_j-b_n a_j\right)+o(\eps_j).
+\end{equation}
+
+To prove this comparison, write $x=y+te$ with $y\in e^\perp$. For large $j$, $\ip ue\ge1/(2\sqrt n)$ on $A_j$.
+Each inequality specifies a half-line in $t$, since its left side minus its right side has slopes bounded below by a positive constant.
+The endpoints for a single $u$ are $t_j(u)$ and $t'_j(u)$, with $y$ suppressed.
+Both are bounded in absolute value by a constant times $|y|$, and the exact subtraction gives
+\[
+ t_j(u)-t'_j(u)
+ =\frac{a_j|y+t_j(u)e|+c_j\ip{r_j(u)}{y+t'_j(u)e}}{\ip ue}.
+\]
+In particular the difference is uniformly $O(\eps_j|y|)$.
+Each of the two suprema over $A_j$ tends to
+$t_*=-\sqrt n\min_i y_i$, since the limiting constraints specify the orthant.
+For almost every $y$ the minimum is attained at a unique coordinate $i$. Then $x_*=y+t_*e$ has precisely that coordinate zero, and the only active limiting center is $e_i$.
+Any choice of centers within $\eps_j^2$ of either supremum therefore tends to $e_i$.
+Evaluating the subtraction at one such center from each system bounds the difference of the suprema from both sides, up to $\eps_j^2$. It equals
+\[
+ \sqrt n\left(a_j|x_*|-\rho c_j\sum_{\ell\ne i}(x_*)_\ell\right)+o(\eps_j).
+\]
+These comparisons require no continuity of the map $r_j$.
+
+Integration of the one-dimensional Gaussian tails at the two suprema is justified after division by $\eps_j$ by the bound $O(|y|)$ against Gaussian measure on $e^\perp$.
+On the part with active index $i$, orthogonal projection of the facet
+$F_i=\{x:x_i=0,\ x_\ell\ge0\ \text{for all }\ell\ne i\}$ onto $e^\perp$ has area factor $1/\sqrt n$.
+This cancels the $\sqrt n$ in the last display. Consequently
+\[
+ M_j-N_j=
+ \sum_i\int_{F_i}\varphi_n(x)
+ \left(\rho c_j\sum_{\ell\ne i}x_\ell-a_j|x|\right)\,dS(x)+o(\eps_j).
+\]
+On $F_i$, $2^n$ times the integral of $x_\ell\varphi_n$ is $2/\pi$ for $\ell\ne i$, by the one-dimensional Gaussian integral.
+For $|x|\varphi_n$ the corresponding value is
+$\sqrt{2/\pi}\,\E|G_{n-1}|=b_n$ with $G_{n-1}$ standard Gaussian in $\R^{n-1}$. This proves \eqref{eq:moving}.
+
+For the upper bound choose the columns of the positive square root of the Gram matrix
+$(1-c_j)I+c_j\mathbf1\mathbf1^{\mathsf T}$.
+Column $i$ equals $e_i+\tfrac12 c_j(\mathbf1-e_i)+O(c_j^2)$ by Taylor expansion at the identity.
+Perturbing the columns back to $e_i$ in the second system gives $\rho=1/2$ and $N_j=2^{-n}$, as required.
+
+For the lower bound take any sequence of parameters tending to zero and centers with $M_j\le P_n(c_j,a_j)+\eps_j^2$.
+Pass to a Hausdorff convergent subsequence. Its limit $A$ has nonnegative pairwise inner products. Its positive polar cone $L$ contains its dual, and the latter is the positive hull of $A$.
+Indeed the convex hull of $A$ stays away from zero by the convex-combination estimate in Lemma~\ref{lem:Laplace}, so the positive hull is closed.
+The Gaussian measures $M_j$ converge to $\gamma_n(L)$ by convergence of the constraints off the null boundary of $L$.
+The upper bound and Radchenko's theorem \cite{Rad} give $\gamma_n(L)=2^{-n}$, and its equality case makes $L$ an orthant.
+After a rotation, $A$ is in the nonnegative orthant and contains all the coordinate vectors because its positive hull is that orthant.
+
+Fix $0<\rho<1/2$ and choose $\eta>0$ so small that the $\eta$-neighborhoods of the coordinate vectors are disjoint and $2\rho(1+\sqrt n\,\eta)<1$.
+For $u$ in the neighborhood of $e_i$, set $r_j(u)=-\rho(\mathbf1-e_i)$.
+For all other centers set $r_j(u)=4\sqrt n\,\mathbf1$.
+The modified centers have nonnegative pairwise inner products for large $j$.
+For two centers near axes the loss is at most $2\rho c_j(1+\sqrt n\,\eta)$ since the quadratic term is nonnegative.
+For a mixed pair the positive linear term is at least $2\sqrt n\,c_j$ using $\ip u{\mathbf1}\ge1/2$, while the negative linear term has magnitude at most $\rho\sqrt n\,c_j$ and the quadratic term is $O(c_j^2)$.
+For two remaining centers each change is nonnegative.
+Thus the second polar contains its dual, even if one takes the closure of the modified set.
+Radchenko's theorem gives $N_j\ge2^{-n}$.
+Use \eqref{eq:moving} and then let $\rho\uparrow1/2$. As the argument applies to a subsequence realizing any lower limit of the normalized error, this proves \eqref{eq:fixed}.
+
+For the unnormalized volume apply \eqref{sphere} with $a=0$ and $a=c$.
+The coefficient $(n-1)/\pi-b_n$ is negative for $3\le n\le6$ by direct evaluation and is positive at $n=7$ since $6/\pi>15/8$.
+For $n\ge8$, $b_n<\sqrt{2(n-1)/\pi}<(n-1)/\pi$ by Cauchy--Schwarz.
+For the cap normalization let
+\[
+ d_n=-\left.\frac{d}{dc}\log B_n(\arccos c)\right|_{c=0}.
+\]
+Substituting $r=u\sqrt{(1-c)/2}$ in \eqref{eq:capmass} gives $(n-1)/2\le d_n\le n/2$, since the extra term is the weighted mean of $u^2/(4-2u^2)$ on $[0,1]$.
+For $n=3$ the cap formula gives $d_3=(1+\sqrt2)/2$.
+The right-angle coefficients for the relative volume on the acute and obtuse sides, after dividing by its right-angle value, are
+\[
+ n\big((n-1)/\pi-b_n\big)+d_n,\qquad n(n-1)/\pi-d_n.
+\]
+Both are positive by the preceding bounds, using $b_3=1$, $b_4=4/\pi$, $b_5=3/2$, $b_6=16/(3\pi)$ for the small dimensions.
+\end{proof}
+
 \section{The orthant conjecture and the sharp integral inequality}\label{sec:question}
 
 The one-dimensional extremum and the single-parameter criterion below are due to Eriksson \cite[Proposition~8 and Corollary~9]{Er2}.
@@ -2333,7 +2784,7 @@ I asked that the choice of problem give priority to questions of sustained mathe
 I requested a separate review of the proofs and a comparison with the strongest available results, including the working notes accompanying earlier manuscripts.
 
 Astra, an AI assistant from OpenAI, selected the constant-width and illumination problems, developed the arguments and drafted the paper.
-In reviewing the proofs, Astra identified the earlier results of Eriksson and the formulation of the orthant conjecture in the N122 notes, developed the Hessian estimate and the variance bounds, and connected them to intrinsic volumes of sublinear degree. Astra also refined the interpolation and finite-dimensional estimates, proved the mixed-volume results and checked the numerical bounds.
+In reviewing the proofs, Astra identified the earlier results of Eriksson and the formulation of the orthant conjecture in the N122 notes, developed the Hessian estimate and the variance bounds, and connected them to intrinsic volumes of sublinear degree. Astra also refined the interpolation and finite-dimensional estimates, proved the mixed-volume results and checked the numerical bounds. For the second version, Astra derived the Gaussian two-moment comparison, the endpoint estimates, the dependence on spherical width, the localization of minimizing widths and the first variation in fixed dimension.
 
 \begin{thebibliography}{99}
 \raggedright

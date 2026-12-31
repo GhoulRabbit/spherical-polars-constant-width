@@ -500,7 +500,32 @@ def intrinsic_checks():
     print("Sublinear degrees and reflected-body laws: PASS (4 exact smooth examples)")
 
 
+def right_angle_checks():
+    """Exact comparisons in Sections 12-14. The numerical line is diagnostic."""
+    # Theorem 13.3. theta >= 1/sqrt(767) and pi < 22/7.
+    v, d, c = Q(1,512), Q(1,3), Q(1,256)
+    check((1-v)/(1-v+d*v)==Q(1533,1534), "Gaussian-pair angle")
+    check(Q(111,4)**2>767, "square-root comparison")
+    check((1-c)**3>Q(803,800)**3*(1-7/(22*Q(111,4)))**2, "right-angle gain")
+    check(sum(Q(695,1000)**j/factorial(j) for j in range(8))>2, "logarithm bound")
+    check(Q(59,50)**2>Q(139,100), "Gaussian tail parameter")
+    check(Q(44,7)*(Q(59,50)+Q(1,1250))**2<9, "Gaussian tail prefactor")
+    check(803**2500>11250*800**2500 and Q(803,800)**2>Q(1251,1250),
+          "uniform finite-dimensional comparison")
+    # Theorem 14.1. Bounds 3 < pi < 22/7 suffice.
+    ml,mu=Q(3),Q(22,7)
+    check(6/mu>Q(15,8) and 7>2*mu,"acute sign from n=7")
+    check((2/ml<1 and 3<4 and 4/ml<Q(3,2) and 5<Q(16,3)),"acute signs n=3,...,6")
+    check(3*(2/mu-1)+Q(6,5)>0 and Q(7,5)**2<2, "relative acute sign n=3")
+    check(-4/ml+Q(3,2)>0 and 5*(4/mu-Q(3,2))+2>0 and -2/ml+Q(5,2)>0,
+          "relative acute signs n=4,5,6")
+    print("Spherical first variations and the n >= 1250 example: PASS (exact comparisons)")
+    print(f"Right-angle coefficient lower bound: {2*sqrt(2)/(3*sqrt(3)*pi):.15f}")
+    print(f"Finite example, initial ratio to 3*sqrt(n): {(803/800)**1250/(3*sqrt(1250)):.12f}")
+
+
 if __name__ == "__main__":
+    right_angle_checks()
     hessian_check()
     intrinsic_checks()
     numerical_constants()

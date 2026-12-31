@@ -1,3 +1,6 @@
+Spherical first variations and the n >= 1250 example: PASS (exact comparisons)
+Right-angle coefficient lower bound: 0.173265955829706
+Finite example, initial ratio to 3*sqrt(n): 1.014779294215
 Hessian contractions: PASS (integer tensors in dimensions 1 to 5)
 Intrinsic-volume variance constants: PASS (exact arithmetic)
 Radial estimate: PASS (1420 rational tests including zero projection)
